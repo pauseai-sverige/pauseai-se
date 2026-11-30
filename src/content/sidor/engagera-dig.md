@@ -1,6 +1,7 @@
 ---
 title: Vad kan jag göra?
 description: Sätt att hjälpa till att pausa utvecklingen av de mest kraftfulla AI-systemen.
+egen_sida: true
 ---
 
 Det är lätt att tro att någon annan har läget under kontroll. Men just nu finns det ingen som ser till att det här går bra. Därför behöver vanliga människor engagera sig, och det du gör spelar större roll än du tror.

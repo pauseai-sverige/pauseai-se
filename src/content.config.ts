@@ -33,6 +33,7 @@ const sidor = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		description: z.string().optional(),
+		egen_sida: z.boolean().default(false),
 		knapp_text: z.string().optional(),
 		knapp_lank: z.string().optional(),
 		// Läses av src/upplagg.mjs när Markdown byggs.

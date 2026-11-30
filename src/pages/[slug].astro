@@ -4,9 +4,9 @@ import Base from '../layouts/Base.astro'
 import { url } from '../lib'
 
 export async function getStaticPaths() {
-	const sidor = await getCollection('sidor')
-	// Sidor som har en egen .astro-fil hoppas över här.
-	return sidor.filter((sida) => !['engagera-dig', 'upprop'].includes(sida.id)).map((sida) => ({ params: { slug: sida.id }, props: { sida } }))
+    const sidor = await getCollection('sidor', ({ data }) => !data.egen_sida)
+    // Sidor med egen_sida: true har en egen .astro-fil och hoppas över här.
+    return sidor.map((sida) => ({ params: { slug: sida.id }, props: { sida } }))
 }
 
 const { sida } = Astro.props
