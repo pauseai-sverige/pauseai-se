@@ -16,6 +16,7 @@ const partier = unique(ledamoter.map((l) => l.parti))
 // Incidenter: Belagt J3ljHm57yU0-18, Belagt MET-04
 // Experter: Belagt TID-08, Belagt SVE-13
 // Institut: Belagt SVE-01, Belagt SVE-02
+// Uppropet (mall "upprop"): TODO lägg till Belagt-id för uppropet, Burnham 30 nov och att Sverige inte undertecknat
 ---
 
 <Base
@@ -131,7 +132,11 @@ const partier = unique(ledamoter.map((l) => l.parti))
 					<label><input type="checkbox" name="amnen" value="incidenter" /> Incidenter som har hänt</label>
 					<label><input type="checkbox" name="amnen" value="experter" /> Experter varnar</label>
 					<label><input type="checkbox" name="amnen" value="institut" /> AI-säkerhetsinstitut</label>
+					<label><input type="checkbox" name="amnen" value="upprop" /> Ny regering: AI-uppropet</label>
 				</fieldset>
+				<p class="muted small">
+					"Ny regering: AI-uppropet" är ett eget mejl och kan inte kombineras med de andra ämnena.
+				</p>
 				<p class="muted small">
 					Inget du skriver sparas eller skickas någonstans. Mejlet skapas här i din webbläsare och skickas från ditt
 					eget mejlprogram.
@@ -194,6 +199,7 @@ const partier = unique(ledamoter.map((l) => l.parti))
 		'En fråga om AI och vår framtid',
 		'Nyfiken på hur riksdagen ser på AI'
 	])
+	const SUBJECT_UPPROP = 'AI-säkerhet och Sverige: Dags att skriva under AI-uppropet'
 	const INTRO = pick([
 		'Jag skriver för att uttrycka min oro över hur snabbt AI utvecklas och vad det kan innebära för vårt samhälle.',
 		'Jag hör av mig eftersom jag är orolig över utvecklingen av AI och hur den kan komma att påverka vårt samhälle.',
@@ -237,14 +243,16 @@ const partier = unique(ledamoter.map((l) => l.parti))
 
 	const chosen = () => [...form.querySelectorAll<HTMLInputElement>('input[name="till"]:checked')]
 	const unique = (values: string[]) => [...new Set(values)]
+	const mall = () => (form.querySelector<HTMLInputElement>('input[name="amnen"][value="upprop"]')?.checked ? 'upprop' : 'allmant')
 
-	function compose(): string {
+	function composeAllmant(): string {
 		const to = chosen()
 		const namn = clean(byId<HTMLInputElement>('namn').value) || '[Ditt namn]'
 		const ort = clean(byId<HTMLInputElement>('ort').value)
 		const varfor = sentence(byId<HTMLTextAreaElement>('varfor').value)
 		const bakgrund = clean(byId<HTMLInputElement>('bakgrund').value).replace(/\.$/, '')
 		const topics = [...form.querySelectorAll<HTMLInputElement>('input[name="amnen"]:checked')].map((c) => TOPICS[c.value])
+			.filter((t): t is string => Boolean(t))
 		// Mention the constituency only when everyone chosen represents the same one.
 		const kretsar = unique(to.map((c) => c.dataset.valkrets ?? ''))
 		const krets = kretsar.length === 1 ? kretsar[0] : ''
@@ -264,9 +272,51 @@ const partier = unique(ledamoter.map((l) => l.parti))
 		].join('\n\n')
 	}
 
+	// Sentence about the Finnish sister party, only when every chosen member is from M and/or KD.
+	function orpoSentence(to: HTMLInputElement[]): string {
+		const partier = unique(to.map((c) => c.dataset.parti ?? ''))
+		if (!partier.length || !partier.every((p) => p === 'M' || p === 'KD')) return ''
+		const tail = 'så ett svenskt undertecknande ligger helt i linje med hur borgerliga regeringar redan agerat.'
+		if (partier.length === 1 && partier[0] === 'M') return `Petteri Orpo leder ert finska systerparti, ${tail}`
+		const syster = partier.length === 1 ? 'ert finska systerparti Kristillisdemokraterna' : 'era finska systerpartier'
+		return `Finlands regering under Petteri Orpo, där ${syster} ingår, har redan skrivit under, ${tail}`
+	}
+
+	function composeUpprop(): string {
+		const to = chosen()
+		const namn = clean(byId<HTMLInputElement>('namn').value) || '[Ditt namn]'
+		const ort = clean(byId<HTMLInputElement>('ort').value)
+		const varfor = sentence(byId<HTMLTextAreaElement>('varfor').value)
+		const bakgrund = clean(byId<HTMLInputElement>('bakgrund').value).replace(/\.$/, '')
+
+		const presentation = bakgrund
+			? `Jag heter ${namn}, är ${bakgrund} och aktiv inom AI-säkerhet.`
+			: `Jag heter ${namn} och är aktiv inom AI-säkerhet.`
+		const intro = [
+			presentation,
+			'Jag skriver till dig eftersom Sverige nu har en ny regering, och därmed en chans att ansluta sig till det internationella AI-uppropet [A Call for Control of Frontier AI Models](https://www.regjeringen.no/en/whats-new/dep/smk/press-releases/2026/international-call-for-enhanced-control-of-ai-development/a-call-for-control-of-frontier-ai-models/id3173739/).',
+			varfor
+		]
+
+		return [
+			to.length === 1 ? `Hej ${to[0]!.dataset.fornamn}!` : 'Hej!',
+			intro.filter(Boolean).join(' '),
+			'Uppropet, som Finland och Norge tog initiativ till i september, har skrivits under av bland andra Ursula von der Leyen, Friedrich Merz och Finlands statsminister Petteri Orpo. Alla nordiska länder utom Sverige är med. Då hette det att en övergångsregering inte kunde ta ställning, men nu när Ulf Kristersson är vald finns det hindret inte längre.',
+			'Frågan lyfts allt mer internationellt. Den 30 november [sa Storbritanniens premiärminister Andy Burnham](https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai) att länder snarast måste enas om att människor alltid ska behålla kontrollen över AI-system.',
+			orpoSentence(to),
+			'Jag skulle gärna höra hur du ser på det, och om du kan tänka dig att lyfta frågan med regeringen eller din partiledning.',
+			`Vänliga hälsningar,\n\n${namn}${ort ? '\n' + ort : ''}`
+		]
+			.filter(Boolean)
+			.join('\n\n')
+	}
+
+	const compose = () => (mall() === 'upprop' ? composeUpprop() : composeAllmant())
+
 	function render() {
+		const upprop = mall() === 'upprop'
 		if (!edited) {
-			amne.value = SUBJECT
+			amne.value = upprop ? SUBJECT_UPPROP : SUBJECT
 			text.innerHTML = toHtml(compose())
 		}
 		const addresses = chosen().map((c) => c.value)
@@ -342,8 +392,23 @@ const partier = unique(ledamoter.map((l) => l.parti))
 
 	form.addEventListener('input', (event) => {
 		const target = event.target as HTMLElement
+		// The call template is exclusive: picking it clears the other topics and picking
+		// another topic clears it. Switching template always regenerates the text.
 		// Once the visitor edits the email itself, stop regenerating it.
-		if (target === amne || target === text) edited = true
+		const input = target as HTMLInputElement
+		if (input.name === 'amnen') {
+			const boxes = [...form.querySelectorAll<HTMLInputElement>('input[name="amnen"]')]
+			if (input.value === 'upprop') {
+				if (input.checked) boxes.forEach((b) => (b.checked = b === input))
+				edited = false
+			} else if (input.checked) {
+				const upprop = boxes.find((b) => b.value === 'upprop')
+				if (upprop?.checked) {
+					upprop.checked = false
+					edited = false
+				}
+			}
+		} else if (target === amne || target === text) edited = true
 		render()
 	})
 	form.addEventListener('submit', (event) => event.preventDefault())
@@ -381,7 +446,7 @@ const partier = unique(ledamoter.map((l) => l.parti))
 			else blocks.push(inline(node))
 		}
 		return blocks
-			.map((b) => b.replace(/ /g, ' ').trim())
+			.map((b) => b.replace(/\u00a0/g, ' ').trim())
 			.filter(Boolean)
 			.join('\n\n')
 	}
