@@ -1,0 +1,44 @@
+[
+	{
+		"namn": "Statement on Superintelligence",
+		"url": "https://superintelligence-statement.org",
+		"arrangor": "Future of Life Institute",
+		"ar": 2025,
+		"beskrivning": "Ett upprop som kräver ett förbud mot utveckling av superintelligens tills det finns bred vetenskaplig enighet om att det kan göras säkert och starkt offentligt stöd."
+	},
+	{
+		"namn": "Statement to Prevent Runaway Machine Intelligence",
+		"url": "https://act.controlai.org/open-statement?country=se",
+		"arrangor": "ControlAI",
+		"ar": 2026,
+		"beskrivning": "Ett upprop som kräver att nationella regeringar bör införa lagar för att stoppa utvecklingen av farliga AI-system."
+	},
+	{
+		"namn": "Do Not Accept",
+		"url": "https://donotaccept.ai/",
+		"arrangor": "Machine Intelligence Reasearch Institute",
+		"ar": 2026,
+		"beskrivning": "Ett upprop om att inte acceptera den nuvarande utvecklingen av kraftfulla AI-system."
+	},
+	{
+		"namn": "Statement on AI Extiction Risk",
+		"url": "https://aistatement.com/work/statement-on-ai-extinction-risk#open-letter",
+		"arrangor": "Center for AI Safety",
+		"ar": 2026,
+		"beskrivning": "En mening om att risken för utrotning på grund av AI bör prioriteras på samma nivå som pandemier och kärnvapenkrig."
+	},
+	{
+		"namn": "The Pro-Human AI Declaration",
+		"url": "https://humanstatement.org/",
+		"arrangor": "Future of Life Institute",
+		"ar": 2026,
+		"beskrivning": "Ett upprop som kräver att utvecklingen av AI-system ska göras för att främja mänskligheten, inte ersätta den."
+	},
+	{
+		"namn": "Global Call for AI Red Lines",
+		"url": "https://red-lines.ai/",
+		"arrangor": "CeSIA, TFS, CHAI",
+		"ar": 2026,
+		"beskrivning": "Namninsamling riktad mot politker som kräver röda linjer flr AI-utvecklingen, gränser som ej får passeras."
+	}
+]
