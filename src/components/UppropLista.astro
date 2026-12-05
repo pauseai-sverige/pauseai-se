@@ -1,0 +1,63 @@
+---
+// A reusable list of petitions. The data lives in src/data/*.json so that
+// adding one is a matter of adding an object, with no markup to touch.
+export interface Upprop {
+	namn: string
+	url: string
+	beskrivning: string
+	arrangor?: string
+	ar?: number
+}
+
+interface Props {
+	upprop: Upprop[]
+}
+
+const { upprop } = Astro.props
+---
+
+<ul class="upprop-lista">
+	{
+		upprop.map((u) => (
+			<li>
+				<a class="namn" href={u.url} target="_blank" rel="noopener noreferrer">
+					{u.namn}
+				</a>
+				{(u.arrangor || u.ar) && <p class="meta muted">{[u.arrangor, u.ar].filter(Boolean).join(', ')}</p>}
+				<p>{u.beskrivning}</p>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.upprop-lista {
+		list-style: none;
+		padding: 0;
+		margin: 1.5rem 0;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1rem;
+	}
+	@media (max-width: 40rem) {
+		.upprop-lista {
+			grid-template-columns: 1fr;
+		}
+	}
+	li {
+		padding: 1rem 1.25rem;
+		border: 1px solid var(--border);
+		border-radius: 6px;
+	}
+	.namn {
+		font-weight: 600;
+		font-size: 1.1rem;
+	}
+	.meta {
+		margin: 0.25rem 0 0.5rem;
+		font-size: 0.9rem;
+	}
+	li p:last-child {
+		margin-bottom: 0;
+	}
+</style>
