@@ -1,0 +1,113 @@
+---
+import { getCollection } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import { formatDate, url } from '../lib'
+
+const kinds: Record<string, string> = {
+	artikel: 'Artikel',
+	intervju: 'Intervju',
+	debattartikel: 'Debattartikel',
+	radio: 'Radio',
+	tv: 'TV',
+	podd: 'Podd'
+}
+
+const entries = (await getCollection('medieframtradanden')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+const years = [...new Set(entries.map((e) => e.data.date.getUTCFullYear()))]
+---
+
+<Base title="I media" description="Artiklar, radio, tv och poddar där PauseAI Sverige har medverkat.">
+	<article class="container prose">
+		<h1>I media</h1>
+		<p>
+			Här samlar vi inslag där PauseAI Sverige eller någon av oss har intervjuats, citerats eller nämnts. Det senaste
+			kommer först.
+		</p>
+		{
+			years.map((year) => (
+				<section>
+					<h2>{year}</h2>
+					<ul class="inslag">
+						{entries
+							.filter((e) => e.data.date.getUTCFullYear() === year)
+							.map(({ data }) => (
+								<li>
+									<p class="meta">
+										<strong>{data.outlet}</strong>
+										{data.note && <span>, {data.note}</span>}
+										<span> · {kinds[data.kind]}</span>
+										<span>
+											{' '}
+											· <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
+										</span>
+									</p>
+									<h3>{data.url ? <a href={data.url}>{data.title}</a> : data.title}</h3>
+									{(data.people || data.paywall) && (
+										<p class="detaljer">
+											{data.people && <span>Med {data.people}</span>}
+											{data.people && data.paywall && ' · '}
+											{data.paywall && <span>Bakom betalvägg</span>}
+										</p>
+									)}
+								</li>
+							))}
+					</ul>
+				</section>
+			))
+		}
+		<section class="press">
+			<h2>För journalister</h2>
+			<p>
+				Vill du ha en kommentar eller en intervju? Mejla <a href="mailto:info@pauseai.se">info@pauseai.se</a> eller
+				ring <a href="tel:+46702809514">+46 70 280 95 14</a>. Mer om oss finns på <a href={url('/om-oss')}>Om oss</a>.
+			</p>
+			<p class="muted">
+				Har vi missat något inslag? Mejla <a href="mailto:sweden@pauseai.info">sweden@pauseai.info</a>.
+			</p>
+		</section>
+	</article>
+</Base>
+
+<style>
+	.inslag {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.inslag li {
+		padding: 1rem 0;
+		border-bottom: 1px solid var(--border);
+	}
+	.inslag li:last-child {
+		border-bottom: 0;
+	}
+	.meta {
+		margin: 0;
+		font-size: 0.9rem;
+		color: var(--text-muted);
+	}
+	.meta strong {
+		color: var(--text);
+	}
+	h3 {
+		margin: 0.25rem 0;
+		font-family: var(--font-body);
+		font-size: 1.1rem;
+		text-transform: none;
+		letter-spacing: 0;
+		line-height: 1.35;
+	}
+	.detaljer {
+		margin: 0;
+		font-size: 0.9rem;
+		color: var(--text-muted);
+	}
+	.press {
+		margin-top: 3rem;
+		padding: 1.5rem;
+		background: var(--brand-subtle);
+	}
+	.press h2 {
+		margin-top: 0;
+	}
+</style>
