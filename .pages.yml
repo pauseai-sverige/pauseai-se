@@ -163,6 +163,65 @@ content:
         options:
           format: markdown
 
+  - name: medieframtradanden
+    label: I media
+    type: file
+    path: src/data/medieframtradanden.json
+    list: true
+    fields:
+      - name: date
+        label: Datum
+        description: När inslaget publicerades eller sändes. Sidan I media sorterar nyast först.
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: outlet
+        label: Medium
+        description: Skriv namnet likadant varje gång, till exempel "Svenska Dagbladet" eller "Sveriges Radio", så att startsidan visar mediet en gång.
+        type: string
+        required: true
+      - name: title
+        label: Rubrik
+        description: Inslagets rubrik, som den står hos mediet.
+        type: string
+        required: true
+      - name: url
+        label: Länk
+        description: Valfri men nästan alltid bra. Hela adressen, med https:// i början.
+        type: string
+      - name: people
+        label: Vem från oss
+        description: Valfri. Den eller de som syns eller citeras, med namnet som det står i inslaget. Till exempel "Paula Lagos".
+        type: string
+      - name: kind
+        label: Typ
+        type: select
+        required: true
+        options:
+          values:
+            - { value: artikel, label: Artikel }
+            - { value: intervju, label: Intervju }
+            - { value: debattartikel, label: Debattartikel }
+            - { value: radio, label: Radio }
+            - { value: tv, label: TV }
+            - { value: podd, label: Podd }
+      - name: note
+        label: Notering
+        description: Valfri. Visas efter mediets namn, till exempel "SvD Tech Brief" eller "papperstidningen".
+        type: string
+      - name: paywall
+        label: Bakom betalvägg
+        type: boolean
+      - name: featured
+        label: Visa mediet på startsidan
+        description: Kryssa i för inslag där vi syns tydligt i ett medium många känner igen. Startsidan visar varje medium en gång och länkar till det senaste ikryssade inslaget.
+        type: boolean
+      - name: logo
+        label: Logotyp
+        description: Valfri. Mediets logotyp i grått eller svart, helst SVG. Utan logotyp visar startsidan mediets namn.
+        type: image
+
   - name: laget
     label: Läget just nu
     type: collection

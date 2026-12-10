@@ -1,0 +1,131 @@
+[
+	{
+		"date": "2026-12-05",
+		"outlet": "TV4",
+		"title": "Hundratals i protest mot snabba AI-utvecklingen",
+		"url": "https://www.tv4play.se/klipp/77c370e3c8d981405d07/video-hundratals-i-protest-mot-snabba-ai-utvecklingen",
+		"kind": "tv"
+	},
+	{
+		"date": "2026-12-05",
+		"outlet": "TV4",
+		"title": "Kräver paus i AI-utvecklingen: ”Känns väldigt akut”",
+		"url": "https://www.tv4.se/artikel/6zXnbEaNnC4OKmpTZG0gTE/kraever-paus-i-ai-utvecklingen-kaenns-vaeldigt-akut",
+		"people": "Jonas von Essen",
+		"kind": "tv",
+		"featured": true
+	},
+	{
+		"date": "2026-12-05",
+		"outlet": "Sveriges Radio",
+		"title": "Hundratals demonstrerade mot AI-utvecklingen – kräver paus",
+		"url": "https://www.sverigesradio.se/artikel/hundratals-demonstrerade-mot-ai-utvecklingen-kraver-paus",
+		"kind": "radio"
+	},
+	{
+		"date": "2026-12-05",
+		"outlet": "Bulletin",
+		"title": "Demonstration i Stockholm – kräver paus i AI-utvecklingen",
+		"url": "https://bulletin.nu/demonstration-i-stockholm-kraver-paus-i-ai-utvecklingen",
+		"people": "Paula Lagos",
+		"kind": "artikel",
+		"paywall": true
+	},
+	{
+		"date": "2026-12-04",
+		"outlet": "Sveriges Radio",
+		"title": "Paula, 19, demonstrerar – vill pausa avancerad AI",
+		"url": "https://www.sverigesradio.se/artikel/paula-19-lamnar-klimatengagemanget-for-att-pausa-avancerad-ai",
+		"people": "Paula Lagos",
+		"kind": "radio",
+		"featured": true
+	},
+	{
+		"date": "2026-12-04",
+		"outlet": "Sveriges Radio",
+		"title": "Paula vill pausa AI – håller demonstration",
+		"url": "https://www.sverigesradio.se/artikel/protest-i-stockholm-vill-bromsa-ai",
+		"people": "Paula Lagos",
+		"kind": "radio"
+	},
+	{
+		"date": "2026-12-04",
+		"outlet": "Dagens Opinion",
+		"title": "AI-motståndet mobiliserar sig",
+		"url": "https://dagensopinion.se/veckans-brief/artikel/ai-motstandet-mobiliserar-sig/",
+		"people": "Nils Blombäck",
+		"kind": "intervju"
+	},
+	{
+		"date": "2026-12-03",
+		"outlet": "Hallandsposten",
+		"title": "Han vill att de kraftfullaste AI-systemen pausas",
+		"url": "https://www.hallandsposten.se/nyheter/halmstad/markus-bengtsson-ar-med-och-ordnar-pausa-ai-demonstrationer.c5b22d96-9684-54c7-bf7c-dcd9fb70a96e",
+		"people": "Markus Bengtsson",
+		"kind": "intervju",
+		"paywall": true,
+		"featured": true
+	},
+	{
+		"date": "2026-12-03",
+		"outlet": "Arbetsvärlden",
+		"title": "Paula, 19, ordnar demonstration mot AI – ”totalförändring”",
+		"url": "https://www.arbetsvarlden.se/paula-19-ordnar-demonstration-mot-ai-totalforandring/",
+		"people": "Paula Lagos",
+		"kind": "intervju",
+		"featured": true
+	},
+	{
+		"date": "2026-09-10",
+		"outlet": "Omni",
+		"title": "Därför plockar politikerna inte upp väljarnas oro för AI-utvecklingen",
+		"url": "https://omni.se/darfor-plockar-politikerna-inte-upp-valjarnas-oro-for-ai-utvecklingen/a/43X6ko",
+		"people": "Carl Stylin",
+		"kind": "intervju",
+		"paywall": true,
+		"featured": true
+	},
+	{
+		"date": "2026-06-15",
+		"outlet": "Svenska Dagbladet",
+		"title": "AI-utvecklingen väcker ilska i USA – vad kan tända gnistan i Sverige?",
+		"people": "Carl Larsson",
+		"kind": "artikel",
+		"note": "SvD Näringsliv, papperstidningen"
+	},
+	{
+		"date": "2025-06-23",
+		"outlet": "Audio Tokens",
+		"title": "Jonathan Salter: Why we must pause AI development",
+		"url": "https://poddtoppen.se/podcast/1796515446/audio-tokens/jonathan-salter-why-we-must-pause-ai-development",
+		"people": "Jonathan Salter",
+		"kind": "podd"
+	},
+	{
+		"date": "2025-04-07",
+		"outlet": "Svenska Dagbladet",
+		"title": "Han vill pausa utvecklingen av AI – för att rädda mänskligheten",
+		"url": "https://podcasts.apple.com/se/podcast/han-vill-pausa-utvecklingen-av-ai-f%C3%B6r-att-r%C3%A4dda-m%C3%A4nskligheten/id1712068352?i=1000702444022",
+		"people": "Jonathan Salter",
+		"kind": "podd",
+		"note": "SvD Tech Brief"
+	},
+	{
+		"date": "2025-03-19",
+		"outlet": "Realtid",
+		"title": "Larmet: AI-kapplöpningen kan utplåna mänskligheten",
+		"url": "https://www.realtid.se/it-tech/larmet-ai-kapplopningen-kan-utplana-manskligheten/",
+		"people": "Jonathan Salter",
+		"kind": "artikel"
+	},
+	{
+		"date": "2025-03-18",
+		"outlet": "Svenska Dagbladet",
+		"title": "Vill pausa utvecklingen av AI: ”Måste köpa tid”",
+		"url": "https://www.svd.se/a/nyPe5L/han-vill-pausa-ai-for-att-radda-manskligheten",
+		"people": "Jonathan Salter",
+		"kind": "intervju",
+		"paywall": true,
+		"featured": true
+	}
+]
