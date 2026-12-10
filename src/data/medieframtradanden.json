@@ -1,6 +1,25 @@
 [
 	{
 		"date": "2026-12-05",
+		"outlet": "SVT",
+		"title": "Demonstration i Stockholm kräver paus i AI-utvecklingen",
+		"url": "https://www.svt.se/nyheter/video/2685c977a2e5febb-demonstration-i-stockholm-kraver-paus-i-ai-utvecklingen/_TV_inrikes",
+		"people": "Jonas von Essen",
+		"kind": "tv",
+		"featured": true
+	},
+	{
+		"date": "2026-12-05",
+		"outlet": "Svenska Dagbladet",
+		"title": "”AI-risker att jämföra med kärnvapen”",
+		"url": "https://www.svd.se/a/ezK0G4/ai-risker-att-jamfora-med-karnvapen",
+		"people": "Jonas von Essen",
+		"kind": "artikel",
+		"paywall": true,
+		"featured": true
+	},
+	{
+		"date": "2026-12-05",
 		"outlet": "TV4",
 		"title": "Hundratals i protest mot snabba AI-utvecklingen",
 		"url": "https://www.tv4play.se/klipp/77c370e3c8d981405d07/video-hundratals-i-protest-mot-snabba-ai-utvecklingen",
@@ -63,8 +82,7 @@
 		"url": "https://www.hallandsposten.se/nyheter/halmstad/markus-bengtsson-ar-med-och-ordnar-pausa-ai-demonstrationer.c5b22d96-9684-54c7-bf7c-dcd9fb70a96e",
 		"people": "Markus Bengtsson",
 		"kind": "intervju",
-		"paywall": true,
-		"featured": true
+		"paywall": true
 	},
 	{
 		"date": "2026-12-03",
@@ -72,8 +90,7 @@
 		"title": "Paula, 19, ordnar demonstration mot AI – ”totalförändring”",
 		"url": "https://www.arbetsvarlden.se/paula-19-ordnar-demonstration-mot-ai-totalforandring/",
 		"people": "Paula Lagos",
-		"kind": "intervju",
-		"featured": true
+		"kind": "intervju"
 	},
 	{
 		"date": "2026-09-10",
@@ -82,8 +99,7 @@
 		"url": "https://omni.se/darfor-plockar-politikerna-inte-upp-valjarnas-oro-for-ai-utvecklingen/a/43X6ko",
 		"people": "Carl Stylin",
 		"kind": "intervju",
-		"paywall": true,
-		"featured": true
+		"paywall": true
 	},
 	{
 		"date": "2026-06-15",
