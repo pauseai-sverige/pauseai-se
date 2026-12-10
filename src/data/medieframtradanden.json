@@ -6,7 +6,8 @@
 		"url": "https://www.svt.se/nyheter/video/2685c977a2e5febb-demonstration-i-stockholm-kraver-paus-i-ai-utvecklingen/_TV_inrikes",
 		"people": "Jonas von Essen",
 		"kind": "tv",
-		"featured": true
+		"featured": true,
+		"logo": "/bilder/medier/svt.svg"
 	},
 	{
 		"date": "2026-12-05",
@@ -16,7 +17,8 @@
 		"people": "Jonas von Essen",
 		"kind": "artikel",
 		"paywall": true,
-		"featured": true
+		"featured": true,
+		"logo": "/bilder/medier/svenska-dagbladet.svg"
 	},
 	{
 		"date": "2026-12-05",
@@ -32,7 +34,8 @@
 		"url": "https://www.tv4.se/artikel/6zXnbEaNnC4OKmpTZG0gTE/kraever-paus-i-ai-utvecklingen-kaenns-vaeldigt-akut",
 		"people": "Jonas von Essen",
 		"kind": "tv",
-		"featured": true
+		"featured": true,
+		"logo": "/bilder/medier/tv4.png"
 	},
 	{
 		"date": "2026-12-05",
@@ -57,7 +60,8 @@
 		"url": "https://www.sverigesradio.se/artikel/paula-19-lamnar-klimatengagemanget-for-att-pausa-avancerad-ai",
 		"people": "Paula Lagos",
 		"kind": "radio",
-		"featured": true
+		"featured": true,
+		"logo": "/bilder/medier/sveriges-radio.svg"
 	},
 	{
 		"date": "2026-12-04",
