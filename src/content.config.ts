@@ -140,4 +140,26 @@ const medieHus = defineCollection({
   	})
 })
 
-export const collections = { sidor, blogg, evenemang, insatser, laget, lyft, berattelser, medieHus }
+// Media appearances: articles, radio, TV and podcasts where PauseAI Sverige or someone speaking
+// for it appears. Pages CMS edits the file as a list without ids, so the position becomes the id.
+const medieframtradanden = defineCollection({
+	loader: file('src/data/medieframtradanden.json', {
+		parser: (text) => (JSON.parse(text) as Record<string, unknown>[]).map((entry, i) => ({ ...entry, id: String(i) }))
+	}),
+	schema: z.object({
+		date: z.coerce.date(),
+		outlet: z.string(),
+		title: z.string(),
+		url: z.url().optional(),
+		people: z.string().optional(),
+		kind: z.enum(['artikel', 'intervju', 'debattartikel', 'radio', 'tv', 'podd']),
+		note: z.string().optional(),
+		paywall: z.boolean().optional(),
+		// Outlets with at least one featured entry are shown on the start page.
+		featured: z.boolean().optional(),
+		// Grey logo for the start page. Without one, the outlet's name is shown.
+		logo: z.string().optional()
+	})
+})
+
+export const collections = { sidor, blogg, evenemang, insatser, laget, lyft, berattelser, medieHus, medieframtradanden }
