@@ -8,6 +8,7 @@ import Lyft from '../components/Lyft.astro'
 import MedierRad from '../components/MedierRad.astro'
 import OnboardingEmbed from '../components/OnboardingEmbed.astro'
 import StoryCard from '../components/StoryCard.astro'
+import HeroSlider from '../components/HeroSlider.astro'
 import { formatDate, imageUrl, isUpcoming, url } from '../lib'
 
 const upcoming = (await getCollection('evenemang'))
@@ -74,35 +75,7 @@ const quotes = [
 <Base>
 	{lyft.map((l) => <Lyft lyft={l} />)}
 
-	<section class="hero">
-		<div class="container-wide hero-grid">
-			<div>
-				<h1>Låt inte AI-bolag spela rysk roulette med vår framtid</h1>
-				<p class="lead">
-					PauseAI Sverige vill att Sverige verkar för ett internationellt stopp för de mest kraftfulla AI-systemen,
-					tills vi vet hur de kan göras säkra.
-				</p>
-				<p class="actions">
-					<a class="button" href="#ga-med">Gå med</a>
-					<a class="button" href={url('/mejla')}>Mejla politiker</a>
-					<a class="button" href={url('/upprop')}>Signera upprop</a>
-					<a class="button secondary" href="#evenemang">Kommande evenemang ↓</a>
-					<a class="button secondary" href={url('/vad-vi-har-gjort')}>Det vi har gjort →</a>
-					<a class="button secondary se-filmen" href="#film">▶ Se filmen (2:34)</a>
-				</p>
-			</div>
-			<video
-				id="film"
-				class="hero-video"
-				src={url('/video/pausa-ai.mp4')}
-				poster={url('/video/pausa-ai.jpg')}
-				controls
-				playsinline
-				preload="none"
-				aria-label="Film: vad pausen gäller, varför den behövs och vad du kan göra"
-			></video>
-		</div>
-	</section>
+<HeroSlider />
 
 	<MedierRad />
 
