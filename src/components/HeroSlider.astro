@@ -1,0 +1,288 @@
+---
+import { url } from '../lib'
+---
+
+<section class="hero hero-slider" aria-roledescription="karusell" aria-label="Aktuellt">
+	<div class="track" tabindex="-1">
+		<!-- Slide 1: den ursprungliga heron, oförändrad -->
+		<div class="slide" role="group" aria-roledescription="bild" aria-label="1 av 2">
+			<div class="container-wide hero-grid">
+				<div>
+					<h1>Låt inte AI-bolag spela rysk roulette med vår framtid</h1>
+					<p class="lead">
+						PauseAI Sverige vill att Sverige verkar för ett internationellt stopp för de mest kraftfulla AI-systemen,
+						tills vi vet hur de kan göras säkra.
+					</p>
+					<p class="actions">
+						<a class="button" href="#ga-med">Gå med</a>
+						<a class="button" href={url('/mejla')}>Mejla politiker</a>
+						<a class="button" href={url('/upprop')}>Signera upprop</a>
+						<a class="button secondary" href="#evenemang">Kommande evenemang ↓</a>
+						<a class="button secondary" href={url('/vad-vi-har-gjort')}>Det vi har gjort →</a>
+						<a class="button secondary se-filmen" href="#film">▶ Se filmen (2:34)</a>
+					</p>
+				</div>
+				<video
+					id="film"
+					class="hero-video"
+					src={url('/video/pausa-ai.mp4')}
+					poster={url('/video/pausa-ai.jpg')}
+					controls
+					playsinline
+					preload="none"
+					aria-label="Film: vad pausen gäller, varför den behövs och vad du kan göra"
+				></video>
+			</div>
+		</div>
+
+		<!-- Slide 2: mejlbyggaren (byt gärna text och ersätt SVG:n med det grafiska elementet) -->
+		<div class="slide" role="group" aria-roledescription="bild" aria-label="2 av 2">
+			<div class="container-wide hero-grid">
+				<div>
+					<h2 class="slide-title">Skriv till dem som bestämmer</h2>
+					<p class="lead">
+						Med mejlbyggaren skriver du ett eget mejl till politiker på några minuter. Välj ämne, justera texten och
+						skicka.
+					</p>
+					<p class="actions">
+						<a class="button" href={url('/mejla')}>Bygg ditt mejl</a>
+					</p>
+				</div>
+				<svg class="slide-art" viewBox="0 0 240 170" role="img" aria-label="Ett brev">
+					<rect x="8" y="8" width="224" height="154" fill="var(--bg)" stroke="currentColor" stroke-width="6" />
+					<path d="M8 8 L120 96 L232 8" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" />
+					<path d="M8 162 L90 80 M232 162 L150 80" fill="none" stroke="currentColor" stroke-width="6" />
+				</svg>
+			</div>
+		</div>
+	</div>
+
+	<div class="container-wide controls" hidden>
+		<button type="button" class="ctrl prev" aria-label="Föregående">‹</button>
+		<div class="dots"></div>
+		<button type="button" class="ctrl next" aria-label="Nästa">›</button>
+	</div>
+</section>
+
+<style>
+	.hero {
+		padding: 4rem 0 2rem;
+		background: linear-gradient(135deg, var(--brand-subtle), var(--bg) 70%);
+		border-bottom: 1px solid var(--border);
+	}
+
+	/* Slidern */
+	.track {
+		display: flex;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+		outline: none;
+	}
+	.track::-webkit-scrollbar {
+		display: none;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.track {
+			scroll-behavior: smooth;
+		}
+	}
+	.slide {
+		flex: 0 0 100%;
+		min-width: 0;
+		display: flex;
+		align-items: center;
+		scroll-snap-align: start;
+	}
+	.slide > :global(.container-wide) {
+		width: 100%;
+	}
+
+	/* Kontroller */
+	.controls {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 1rem;
+		margin-top: 2rem;
+	}
+	.controls[hidden] {
+		display: none;
+	}
+	.ctrl {
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 2px solid currentColor;
+        border-radius: 8px;
+		background: transparent;
+		color: inherit;
+		font-size: 1.5rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+	.ctrl:hover {
+		background: var(--brand);
+		color: #000;
+		border-color: var(--brand);
+	}
+    .dots {
+        display: flex;
+        gap: 0.5rem;
+    }
+    .dots :global(button) {
+        position: relative;
+        width: 2.75rem;
+        height: 1.4rem; /* the transparent border below makes the click target larger */
+        padding: 0;
+        border: 0.5rem solid transparent;
+	    border-radius: 999px;
+        background: color-mix(in srgb, currentColor 25%, transparent);
+        background-clip: padding-box;
+        cursor: pointer;
+        overflow: hidden;
+    }
+    /* Active segment: solid by default (no autoplay) */
+    .dots :global(button[aria-current='true']) {
+        background-color: var(--brand);
+    }
+    /* While autoplay runs, the active segment is a track that fills up */
+    .autoplay .dots :global(button[aria-current='true']) {
+        background-color: color-mix(in srgb, currentColor 25%, transparent);
+    }
+    .autoplay .dots :global(button[aria-current='true']::after) {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--brand);
+        transform-origin: left;
+        animation: dot-fill var(--interval, 7s) linear forwards;
+    }
+    @keyframes dot-fill {
+        from {
+            transform: scaleX(0);
+        }
+        to {
+            transform: scaleX(1);
+        }
+    }
+
+	/* Slide 1 (oförändrat från tidigare hero) */
+	.hero-grid {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 2rem 3rem;
+		align-items: center;
+	}
+	.hero-video {
+		width: 18rem;
+		aspect-ratio: 9 / 16;
+		background: #000;
+	}
+	.se-filmen {
+		display: none;
+	}
+	@media (max-width: 50rem) {
+		.hero-grid {
+			grid-template-columns: 1fr;
+		}
+		.hero-video {
+			justify-self: center;
+			scroll-margin-top: 1rem;
+			width: min(100%, 20rem);
+		}
+		.se-filmen {
+			display: inline-block;
+		}
+	}
+	.hero h1,
+	.slide-title {
+		max-width: 16ch;
+		margin-top: 0;
+		font-size: clamp(2.6rem, 8vw, 5rem);
+		line-height: 0.95;
+	}
+	.lead {
+		max-width: 38rem;
+		font-size: 1.2rem;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 1.5rem;
+	}
+
+	/* Slide 2 */
+	.slide-art {
+		width: 18rem;
+		max-width: 100%;
+		justify-self: center;
+		color: var(--brand);
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.hero-slider').forEach((root) => {
+		const track = root.querySelector<HTMLElement>('.track')!
+		const slides = Array.from(track.querySelectorAll<HTMLElement>('.slide'))
+		const controls = root.querySelector<HTMLElement>('.controls')!
+		const dotsWrap = root.querySelector<HTMLElement>('.dots')!
+		const prev = root.querySelector<HTMLButtonElement>('.prev')!
+		const next = root.querySelector<HTMLButtonElement>('.next')!
+		if (slides.length < 2) return
+
+		const dots = slides.map((_, i) => {
+			const b = document.createElement('button')
+			b.type = 'button'
+			b.setAttribute('aria-label', `Gå till ${i + 1} av ${slides.length}`)
+			b.addEventListener('click', () => goTo(i))
+			dotsWrap.appendChild(b)
+			return b
+		})
+
+		const current = () => Math.round(track.scrollLeft / track.clientWidth)
+		const goTo = (i: number) => {
+			const n = Math.max(0, Math.min(slides.length - 1, i))
+			track.scrollTo({ left: n * track.clientWidth })
+		}
+
+		const update = () => {
+			const c = current()
+			dots.forEach((d, i) => d.setAttribute('aria-current', String(i === c)))
+			// Dolda slides ska inte gå att tabba in i.
+			slides.forEach((s, i) => s.toggleAttribute('inert', i !== c))
+			prev.disabled = c === 0
+			next.disabled = c === slides.length - 1
+		}
+
+		prev.addEventListener('click', () => goTo(current() - 1))
+		next.addEventListener('click', () => goTo(current() + 1))
+		track.addEventListener('scroll', update, { passive: true })
+		window.addEventListener('resize', update)
+    // Autoplay: the progress bar's animation drives the timing.
+    const INTERVAL = 7000
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (!reduceMotion) {
+        root.style.setProperty('--interval', `${INTERVAL}ms`)
+        root.classList.add('autoplay')
+
+        // When the active segment is full, go to the next slide (loop back at the end).
+        dotsWrap.addEventListener('animationend', (e) => {
+            if (!e.animationName.includes('dot-fill')) return
+            const c = current()
+            goTo(c === slides.length - 1 ? 0 : c + 1)
+        })
+
+        // Any interaction stops autoplay for good; removing the class also freezes the bar as solid.
+        const stop = () => root.classList.remove('autoplay')
+        for (const type of ['pointerdown', 'keydown', 'focusin']) {
+            root.addEventListener(type, stop, { once: true })
+        }
+        root.querySelector('video')?.addEventListener('play', stop)
+    }
+
+		controls.hidden = false
+		update()
+	})
+</script>
