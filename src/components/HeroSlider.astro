@@ -5,7 +5,7 @@ import { url } from '../lib'
 <section class="hero hero-slider" aria-roledescription="karusell" aria-label="Aktuellt">
 	<div class="track" tabindex="-1">
 		<!-- Slide 1: den ursprungliga heron, oförändrad -->
-		<div class="slide" role="group" aria-roledescription="bild" aria-label="1 av 2">
+		<div class="slide" role="group" aria-roledescription="bild" aria-label="1 av 3">
 			<div class="container-wide hero-grid">
 				<div>
 					<h1>Låt inte AI-bolag spela rysk roulette med vår framtid</h1>
@@ -14,11 +14,7 @@ import { url } from '../lib'
 						tills vi vet hur de kan göras säkra.
 					</p>
 					<p class="actions">
-						<a class="button" href="#ga-med">Gå med</a>
-						<a class="button" href={url('/mejla')}>Mejla politiker</a>
-						<a class="button" href={url('/upprop')}>Signera upprop</a>
-						<a class="button secondary" href="#evenemang">Kommande evenemang ↓</a>
-						<a class="button secondary" href={url('/vad-vi-har-gjort')}>Det vi har gjort →</a>
+						<a class="button" href={url('/mejla')}>Läs förslaget</a>
 						<a class="button secondary se-filmen" href="#film">▶ Se filmen (2:34)</a>
 					</p>
 				</div>
@@ -35,28 +31,45 @@ import { url } from '../lib'
 			</div>
 		</div>
 
-		<!-- Slide 2: mejlbyggaren (byt gärna text och ersätt SVG:n med det grafiska elementet) -->
-		<div class="slide" role="group" aria-roledescription="bild" aria-label="2 av 2">
+	<!-- Slide 2 -->
+	<div class="slide has-bg" role="group" aria-roledescription="bild" aria-label="2 av 3"
+		style={`--slide-bg: url('${url('/bilder/slide-2.jpg')}')`}>
 			<div class="container-wide hero-grid">
 				<div>
-					<h2 class="slide-title">Skriv till dem som bestämmer</h2>
+					<h2 class="slide-title">Orolig? Gör din röst hörd!</h2>
 					<p class="lead">
-						Med mejlbyggaren skriver du ett eget mejl till politiker på några minuter. Välj ämne, justera texten och
-						skicka.
+						Visa att utvecklingen av de främsta AI-systemen ororar dig.
 					</p>
 					<p class="actions">
-						<a class="button" href={url('/mejla')}>Bygg ditt mejl</a>
+						<a class="button" href={url('/mejla')}>Mejla politiker</a>
+						<a class="button" href={url('/tipsa-media')}>Mejla media</a>
+						<a class="button" href={url('/upprop')}>Signera vårt upprop</a>
 					</p>
 				</div>
-				<svg class="slide-art" viewBox="0 0 240 170" role="img" aria-label="Ett brev">
-					<rect x="8" y="8" width="224" height="154" fill="var(--bg)" stroke="currentColor" stroke-width="6" />
-					<path d="M8 8 L120 96 L232 8" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" />
-					<path d="M8 162 L90 80 M232 162 L150 80" fill="none" stroke="currentColor" stroke-width="6" />
-				</svg>
+			</div>
+		</div>
+
+	<!-- Slide 3 -->
+	<div class="slide has-bg" role="group" aria-roledescription="bild" aria-label="3 av 3"
+		style={`--slide-bg: url('${url('/bilder/slide-3.jpg')}')`}>
+			<div class="container-wide hero-grid">
+				<div>
+					<h2 class="slide-title">Engagera dig</h2>
+					<p class="lead">
+						Engagera dig i vår rörelse och hjälp oss lyfta riskerna med AI-utvecklingen.
+					</p>
+					<p class="actions">
+						<a class="button" href="#ga-med">Gå med</a>
+						<a class="button" href={url('/donera')}>Donera</a>
+						<a class="button" href={url('https://pauseai-shop.fourthwall.com/en-sek')}>Köp något i butiken</a>
+						<span class="break" aria-hidden="true"></span>
+						<a class="button secondary" href="#evenemang">Kommande evenemang ↓</a>
+						<a class="button secondary" href={url('/vad-vi-har-gjort')}>Det vi har gjort →</a>
+					</p>
+				</div>
 			</div>
 		</div>
 	</div>
-
 	<div class="container-wide controls" hidden>
 		<button type="button" class="ctrl prev" aria-label="Föregående">‹</button>
 		<div class="dots"></div>
@@ -66,7 +79,8 @@ import { url } from '../lib'
 
 <style>
 	.hero {
-		padding: 4rem 0 2rem;
+		position: relative;
+		padding: 0;
 		background: linear-gradient(135deg, var(--brand-subtle), var(--bg) 70%);
 		border-bottom: 1px solid var(--border);
 	}
@@ -97,14 +111,29 @@ import { url } from '../lib'
 	.slide > :global(.container-wide) {
 		width: 100%;
 	}
+	.slide {
+		padding: 4rem 0 6rem;
+	}
+	.has-bg {
+		background:
+			linear-gradient(
+				90deg,
+				color-mix(in srgb, var(--bg) 92%, transparent),
+				color-mix(in srgb, var(--bg) 55%, transparent)
+			),
+			var(--slide-bg) center / cover no-repeat;
+	}
 
 	/* Kontroller */
 	.controls {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 1.5rem;
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		gap: 1rem;
-		margin-top: 2rem;
 	}
 	.controls[hidden] {
 		display: none;
@@ -210,6 +239,10 @@ import { url } from '../lib'
 		flex-wrap: wrap;
 		gap: 0.75rem;
 		margin-top: 1.5rem;
+	}
+	.break {
+		flex-basis: 100%;
+		height: 0;
 	}
 
 	/* Slide 2 */
