@@ -2,7 +2,6 @@
 title: Om oss
 description: Vilka vi är och hur du når PauseAI Sverige.
 ---
-
 PauseAI Sverige är en grupp volontärer som oroar sig för riskerna med allt kraftfullare AI. Vi är den svenska delen av [PauseAI](https://pauseai.info), en internationell gräsrotsrörelse som finns i över 15 länder.
 
 Vi är oroliga, och vi är arga över att några få företag får kapplöpa mot en teknik som ingen vet hur man kontrollerar. Men vi tror att det går att ändra på, och vi vill göra något åt det tillsammans.
@@ -28,11 +27,11 @@ Alla som är aktiva i PauseAI följer [uppförandekoden](https://pauseai.info/co
 
 ## Kontakt
 
-**Press:** journalister som vill ha en kommentar eller en intervju når oss på [info@pauseai.se](mailto:info@pauseai.se) eller [+46 70 280 95 14](tel:+46702809514).
+**Press:** journalister som vill ha en kommentar eller en intervju når oss på [press@pauseai.se](mailto:info@pauseai.se) eller [+46 70 280 95 14](tel:+46702809514).
 
 **Övriga frågor:** mejla [sweden@pauseai.info](mailto:sweden@pauseai.info).
 
-Följ oss på Instagram: [@pauseai_sverige](https://www.instagram.com/pauseai_sverige).
+Följ oss på Instagram: [@pauseai\_sverige](https://www.instagram.com/pauseai_sverige).
 
 ## Gå med
 
