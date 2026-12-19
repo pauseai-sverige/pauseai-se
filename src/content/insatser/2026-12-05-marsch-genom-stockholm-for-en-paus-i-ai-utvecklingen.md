@@ -2,7 +2,7 @@
 title: Marsch genom Stockholm för en paus i AI-utvecklingen
 date: 2026-12-05
 location: Stockholm, Medborgarplatsen
-siffra: hundratals deltagare
+siffra: c:a 700 deltagare
 lankar:
   - text: Sveriges Radio
     url: https://www.sverigesradio.se/artikel/hundratals-demonstrerade-mot-ai-utvecklingen-kraver-paus
