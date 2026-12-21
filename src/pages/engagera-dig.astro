@@ -15,8 +15,12 @@ const { Content } = await render(sida)
 			Fyll i formuläret så hör vi av oss och berättar hur du kan vara med. Det tar ett par minuter, och du
 			bestämmer själv hur mycket tid du vill lägga.
 		</p>
+		<p>
+			Vill du hellre göra något direkt, utan att lämna din e-postadress?
+			<a href="#gor-nagot">Här är saker du kan göra redan i dag</a>.
+		</p>
 		<OnboardingEmbed />
-		<h2>{sida.data.title}</h2>
+		<h2 id="gor-nagot">{sida.data.title}</h2>
 		<Content />
 	</article>
 </Base>
