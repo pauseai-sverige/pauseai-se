@@ -8,7 +8,7 @@ import { url } from '../lib'
 		<div class="slide" role="group" aria-roledescription="bild" aria-label="1 av 3">
 			<div class="container-wide hero-grid">
 				<div>
-					<h1>Låt inte AI-bolag spela rysk roulette med vår framtid</h1>
+					<h1>Säkerställ<br />mänsklig kontroll.<br />Pausa AI.</h1>
 					<p class="lead">
 						PauseAI Sverige vill att Sverige verkar för ett internationellt stopp för de mest kraftfulla AI-systemen,
 						tills vi vet hur de kan göras säkra.
@@ -229,6 +229,10 @@ import { url } from '../lib'
 		margin-top: 0;
 		font-size: clamp(2.6rem, 8vw, 5rem);
 		line-height: 0.95;
+	}
+	/* Room for "mänsklig kontroll." on one line. */
+	.hero h1 {
+		max-width: 20ch;
 	}
 	.lead {
 		max-width: 38rem;
