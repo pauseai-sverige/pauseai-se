@@ -76,8 +76,8 @@ const { title, etikett, text, knapp_text, knapp_lank, lank_text, lank, bild, bil
 	.mer:hover {
 		color: var(--brand);
 	}
-	/* The photo is never covered by an overlay. On wide screens it sits at the right edge and
-	   fades into the dark box on its left side; on narrower screens it stacks above the text. */
+	/* The photo is never covered by an overlay. On wide screens it fills the right part of the
+	   content column and fades into the dark box; on narrower screens it stacks above the text. */
 	.med-bild {
 		position: relative;
 		padding: 0;
@@ -106,14 +106,22 @@ const { title, etikett, text, knapp_text, knapp_lank, lank_text, lank, bild, bil
 			padding: 1.75rem 0;
 		}
 		.med-bild .bild {
+			/* Space outside the content column, so the photo lines up with the text. */
+			--utanfor: max(0px, (100% - var(--wide-width)) / 2);
 			position: absolute;
-			inset: 0 0 0 auto;
-			width: 58%;
+			inset: 0 var(--utanfor) 0 auto;
+			width: calc((100% - 2 * var(--utanfor)) * 0.58);
 			height: 100%;
 			max-height: none;
 			aspect-ratio: auto;
 			object-position: center 62%;
 			mask-image: linear-gradient(to right, transparent 0, #000 22%);
+		}
+		/* Beyond the column there is dark box on the right too, so fade into it there as well. */
+		@media (min-width: 74rem) {
+			.med-bild .bild {
+				mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 85%, transparent 100%);
+			}
 		}
 		.med-bild .inner {
 			position: relative;
