@@ -82,9 +82,13 @@ content:
         options:
           time: true
           format: yyyy-MM-dd'T'HH:mm
+      - name: time_tbd
+        label: Tiden är inte bestämd än
+        description: Kryssa i om bara dagen är klar. Sidan visar då datumet utan klockslag, och kalendern visar evenemanget som heldag. Ta bort krysset och fyll i tiden när den är bestämd.
+        type: boolean
       - name: location
         label: Plats
-        description: Till exempel "Stockholm, Sergels torg" eller "Online".
+        description: Till exempel "Stockholm, Sergels torg" eller "Online". Skriv staden om platsen inte är bestämd än.
         type: string
         required: true
       - name: link
@@ -101,6 +105,11 @@ content:
         type: rich-text
         options:
           format: markdown
+      - name: images
+        label: Bilder
+        description: Valfritt. Visas under texten, till exempel bilder från dagen när evenemanget har ägt rum. Använd bara bilder vi har rätt att använda, och fråga alltid personer som syns om lov. Helst under 1 MB.
+        type: image
+        list: true
 
   - name: insatser
     label: Det vi har gjort

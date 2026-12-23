@@ -18,6 +18,12 @@ export const formatDate = (date: Date) => dateFormat.format(date)
 export const formatMonth = (date: Date) => monthFormat.format(date)
 export const formatDateTime = (date: Date) => dateTimeFormat.format(date)
 
+const eventDayFormat = new Intl.DateTimeFormat('sv-SE', { dateStyle: 'full', timeZone: 'Europe/Stockholm' })
+
+/** When an event starts, or only its day if the time is not set yet. */
+export const formatEventDate = (event: { date: Date; time_tbd?: boolean }) =>
+	event.time_tbd ? `${eventDayFormat.format(event.date)}, tid kommer` : dateTimeFormat.format(event.date)
+
 /** Länk från ett fält i Pages CMS: sidor hos oss börjar med / och behöver base, andra adresser lämnas orörda. */
 export const linkUrl = (href: string) => (href.startsWith('/') ? url(href) : href)
 
@@ -69,6 +75,7 @@ interface CalendarEvent {
 	id: string
 	title: string
 	date: Date
+	time_tbd?: boolean
 	location: string
 	description?: string
 	pageUrl: string
@@ -76,7 +83,7 @@ interface CalendarEvent {
 
 /** Länk som öppnar WhatsApp med en färdig text om evenemanget. */
 export function whatsappLink(event: CalendarEvent): string {
-	const text = `${event.title}\n${formatDateTime(event.date)}, ${event.location}\n${event.pageUrl}`
+	const text = `${event.title}\n${formatEventDate(event)}, ${event.location}\n${event.pageUrl}`
 	return `https://wa.me/?text=${encodeURIComponent(text)}`
 }
 
@@ -84,6 +91,17 @@ export function whatsappLink(event: CalendarEvent): string {
 const EVENT_LENGTH_MS = 2 * 60 * 60 * 1000
 
 const icsDate = (date: Date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
+
+/** Start and end of an event; an all-day event when the time is not set yet. */
+function icsTimes(event: CalendarEvent): string[] {
+	if (!event.time_tbd) {
+		return [`DTSTART:${icsDate(event.date)}`, `DTEND:${icsDate(new Date(event.date.valueOf() + EVENT_LENGTH_MS))}`]
+	}
+	const day = dayFormat.format(event.date)
+	const [year, month, date] = day.split('-').map(Number)
+	const next = new Date(Date.UTC(year, month - 1, date + 1)).toISOString().slice(0, 10)
+	return [`DTSTART;VALUE=DATE:${day.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${next.replace(/-/g, '')}`]
+}
 const icsText = (text: string) => text.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1')
 
 /** Raderna i en iCalendar-fil får vara högst 75 byte långa, längre rader viks. */
@@ -115,8 +133,7 @@ export function icsCalendar(events: CalendarEvent[], name = 'PauseAI Sverige'): 
 			'BEGIN:VEVENT',
 			`UID:${event.id}@pauseai.se`,
 			`DTSTAMP:${now}`,
-			`DTSTART:${icsDate(event.date)}`,
-			`DTEND:${icsDate(new Date(event.date.valueOf() + EVENT_LENGTH_MS))}`,
+			...icsTimes(event),
 			`SUMMARY:${icsText(event.title)}`,
 			`LOCATION:${icsText(event.location)}`,
 			`DESCRIPTION:${icsText([event.description, event.pageUrl].filter(Boolean).join('\n\n'))}`,

@@ -62,9 +62,12 @@ const evenemang = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		date: eventDate,
+		// The date is set but not the time: shown without a time, and as an all-day event in calendars.
+		time_tbd: z.boolean().default(false),
 		location: z.string(),
 		link: z.string().optional(),
-		description: z.string().optional()
+		description: z.string().optional(),
+		images: z.array(z.string()).optional()
 	})
 })
 
