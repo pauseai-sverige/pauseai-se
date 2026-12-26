@@ -17,10 +17,12 @@ const upcoming = (await getCollection('evenemang'))
 const posts = (await getCollection('blogg')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3)
 const insatser = (await getCollection('insatser')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3)
 const laget = (await getCollection('laget')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-// Shown through the day in visas_till; the nightly rebuild removes them after that.
+// One at a time: the one that ends first, shown through the day in visas_till. The nightly
+// rebuild then brings up the next.
 const lyft = (await getCollection('lyft'))
 	.filter((l) => isUpcoming(l.data.visas_till))
 	.sort((a, b) => a.data.visas_till.valueOf() - b.data.visas_till.valueOf())
+	.slice(0, 1)
 const stories = (await getCollection('berattelser')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 const contacts = stories.filter((s) => s.data.kontaktperson)
 

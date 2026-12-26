@@ -322,7 +322,7 @@ content:
         type: string
       - name: visas_till
         label: Visas till och med
-        description: Sista dagen rutan syns på startsidan, till exempel dagen för demonstrationen. Natten efter försvinner den av sig själv. Posten kan ligga kvar och återanvändas med ett nytt datum.
+        description: Sista dagen rutan syns på startsidan, till exempel dagen för demonstrationen. Natten efter försvinner den av sig själv. Posten kan ligga kvar och återanvändas med ett nytt datum. Startsidan visar en ruta i taget, den med tidigast datum, så nästa ruta kan läggas in i förväg.
         type: date
         required: true
         options:
