@@ -95,6 +95,22 @@ content:
         label: Länk till anmälan eller mer info
         description: Hela adressen, med https:// i början. Lämna tomt om det inte finns någon.
         type: string
+      - name: signups
+        label: Anmälan per stad
+        description: Valfritt. För evenemang i flera städer med egen anmälan i varje. Varje stad får en egen knapp, "Anmäl dig, Malmö".
+        type: object
+        list: true
+        fields:
+          - name: place
+            label: Stad
+            description: Till exempel "Malmö".
+            type: string
+            required: true
+          - name: url
+            label: Länk till anmälan
+            description: Hela adressen, med https:// i början.
+            type: string
+            required: true
       - name: description
         label: Kort beskrivning
         description: Visas i listan över evenemang.

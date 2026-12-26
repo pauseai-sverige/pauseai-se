@@ -21,11 +21,18 @@ const rows = (series ? groupSeries(events) : events.map((event) => [event])).sli
 				<h3><a href={url(`/evenemang/${event.id}`)}>{event.data.title}</a></h3>
 				<p class="muted">{event.data.location}</p>
 				{event.data.description && <p>{event.data.description}</p>}
-				{event.data.link && isUpcoming(event.data.date) && (
-					<p>
-						<a class="button" href={event.data.link}>
-							Anmäl dig
-						</a>
+				{(event.data.link || event.data.signups) && isUpcoming(event.data.date) && (
+					<p class="signup">
+						{event.data.link && (
+							<a class="button" href={event.data.link}>
+								Anmäl dig
+							</a>
+						)}
+						{event.data.signups?.map((s) => (
+							<a class="button" href={s.url}>
+								Anmäl dig, {s.place}
+							</a>
+						))}
 					</p>
 				)}
 				{more.length > 0 && (
@@ -84,6 +91,11 @@ const rows = (series ? groupSeries(events) : events.map((event) => [event])).sli
 	}
 	p:has(> .button) {
 		margin-top: 0.6rem;
+	}
+	.signup {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
 	}
 	.button {
 		padding: 0.4rem 0.9rem;
