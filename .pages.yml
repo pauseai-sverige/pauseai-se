@@ -326,7 +326,7 @@ content:
         required: true
       - name: lank_text
         label: Text på extra länk
-        description: Valfri. En andra länk bredvid knappen, till exempel "Tid och plats". Fyll då också i fältet nedanför.
+        description: Valfri. En länk direkt efter texten, till exempel "Mer info". Fyll då också i fältet nedanför.
         type: string
       - name: lank
         label: Extra länk
