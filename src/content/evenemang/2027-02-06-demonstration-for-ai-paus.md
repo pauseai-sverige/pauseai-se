@@ -4,6 +4,11 @@ date: "2027-02-06T12:00"
 time_tbd: true
 featured: true
 location: Stockholm, Göteborg och Malmö
+signups:
+  - place: Stockholm
+    url: https://www.facebook.com/events/1107511339007570/
+  - place: Malmö
+    url: https://www.facebook.com/events/2284859362071805
 description: Vi samlas i Stockholm, Göteborg och Malmö för en paus i utvecklingen av de mest kraftfulla AI-systemen. Tid och plats kommer snart.
 ---
 
