@@ -2,6 +2,7 @@
 title: Svensk demonstration för AI-paus
 date: "2027-02-06T12:00"
 time_tbd: true
+featured: true
 location: Stockholm, Göteborg och Malmö
 description: Vi samlas i Stockholm, Göteborg och Malmö för en paus i utvecklingen av de mest kraftfulla AI-systemen. Tid och plats kommer snart.
 ---
@@ -13,6 +14,10 @@ Tid och plats i varje stad kommer snart. Boka in dagen redan nu och ta med dig n
 ## Stockholm
 
 [Anmäl intresse i evenemanget på Facebook](https://www.facebook.com/events/1107511339007570/), så får du uppdateringar inför dagen.
+
+## Malmö
+
+[Anmäl dig på Luma](https://luma.com/genjwu36) eller [i evenemanget på Facebook](https://www.facebook.com/events/2284859362071805).
 
 ## Förra gången
 

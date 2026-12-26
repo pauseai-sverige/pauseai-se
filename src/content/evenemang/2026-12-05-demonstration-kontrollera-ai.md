@@ -2,6 +2,7 @@
 title: "Demonstration: Kontrollera AI – innan det är för sent!"
 date: "2026-12-05T12:00"
 location: Stockholm, Medborgarplatsen
+featured: true
 link: https://www.facebook.com/events/1871209734033520/
 description: Omkring 700 personer marscherade genom Stockholm för säker AI, demokrati och en hållbar värld, och krävde en paus i utvecklingen av de mest kraftfulla AI-systemen.
 images:
@@ -21,4 +22,4 @@ Demonstrationen uppmärksammades av [SVT](https://www.svt.se/nyheter/video/2685c
 
 ## Nästa gång
 
-Lördagen den 6 februari 2027 demonstrerar vi i Stockholm, Göteborg och Malmö. [Läs mer och boka in dagen](/evenemang/2027-02-06-demonstration-for-ai-paus).
+Lördagen den 30 januari 2027 marscherar vi i [Göteborg](/evenemang/2027-01-30-marsch-for-ai-paus-i-goteborg), och lördagen den 6 februari demonstrerar vi i [Stockholm, Göteborg och Malmö](/evenemang/2027-02-06-demonstration-for-ai-paus). Boka in dagarna!
