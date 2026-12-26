@@ -99,6 +99,10 @@ content:
         label: Kort beskrivning
         description: Visas i listan över evenemang.
         type: text
+      - name: featured
+        label: Stort evenemang
+        description: Kryssa i för demonstrationer och andra stora evenemang. De visas först under Kommande evenemang på startsidan och märks ut i listorna.
+        type: boolean
       - name: body
         label: Mer information
         description: Vad som händer, vem det passar och om man behöver anmäla sig.

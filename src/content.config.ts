@@ -66,7 +66,9 @@ const evenemang = defineCollection({
 		time_tbd: z.boolean().default(false),
 		location: z.string(),
 		link: z.string().optional(),
-		description: z.string().optional()
+		description: z.string().optional(),
+		// Demonstrations and other big events: listed first on the start page and marked out in lists.
+		featured: z.boolean().default(false)
 	})
 })
 
