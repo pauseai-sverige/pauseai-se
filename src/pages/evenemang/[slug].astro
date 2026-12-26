@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content'
 import Base from '../../layouts/Base.astro'
-import { formatDateTime, isUpcoming, url, whatsappLink } from '../../lib'
+import { formatEventDate, isUpcoming, url, whatsappLink } from '../../lib'
 
 export async function getStaticPaths() {
 	const events = await getCollection('evenemang')
@@ -22,12 +22,19 @@ const whatsapp = whatsappLink({ id: event.id, ...event.data, pageUrl })
 		{!upcoming && <p class="muted"><strong>Det här evenemanget har redan ägt rum.</strong></p>}
 		<dl>
 			<dt>När</dt>
-			<dd><time datetime={event.data.date.toISOString()}>{formatDateTime(event.data.date)}</time></dd>
+			<dd><time datetime={event.data.date.toISOString()}>{formatEventDate(event.data)}</time></dd>
 			<dt>Var</dt>
 			<dd>{event.data.location}</dd>
 		</dl>
 		<Content />
-		{upcoming && event.data.link && <p><a class="button" href={event.data.link}>Anmälan och mer info</a></p>}
+		{
+			upcoming && (event.data.link || event.data.signups) && (
+				<p class="share">
+					{event.data.link && <a class="button" href={event.data.link}>Anmälan och mer info</a>}
+					{event.data.signups?.map((s) => <a class="button" href={s.url}>Anmäl dig, {s.place}</a>)}
+				</p>
+			)
+		}
 		{
 			upcoming && (
 				<p class="share">

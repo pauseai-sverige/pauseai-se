@@ -125,7 +125,7 @@ async function fetchEventPage(link: string): Promise<EventPage> {
 
 /**
  * Lägger till kommande evenemang från Luma efter dem som laddas av `inner` (våra Markdown-filer).
- * Ett evenemang som redan finns som egen post, med länk till samma Luma-sida, hoppas över.
+ * Ett evenemang som redan finns som egen post, med länk till samma Luma-sida (även per stad), hoppas över.
  * Beskrivningen hämtas från evenemangets sida på Luma.
  * Om Luma inte svarar byggs sajten ändå, med bara våra egna evenemang eller utan beskrivningar.
  */
@@ -149,7 +149,10 @@ export function withLuma(inner: Loader, ics = LUMA_ICS): Loader {
 			const ownLinks = new Set(
 				store
 					.values()
-					.map((entry) => entry.data.link)
+					.flatMap((entry) => {
+						const signups = (entry.data.signups ?? []) as { url: string }[]
+						return [entry.data.link, ...signups.map((s) => s.url)]
+					})
 					.filter((link): link is string => typeof link === 'string')
 					.map(normalize)
 			)

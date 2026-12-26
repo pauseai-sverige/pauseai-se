@@ -14,13 +14,18 @@ import { formatDate, imageUrl, isUpcoming, url } from '../lib'
 const upcoming = (await getCollection('evenemang'))
 	.filter((e) => isUpcoming(e.data.date))
 	.sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf())
+// Big events always make the list, ahead of the next few others.
+const featuredEvents = upcoming.filter((e) => e.data.featured)
+const otherEvents = upcoming.filter((e) => !e.data.featured)
 const posts = (await getCollection('blogg')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3)
 const insatser = (await getCollection('insatser')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3)
 const laget = (await getCollection('laget')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-// Shown through the day in visas_till; the nightly rebuild removes them after that.
+// One at a time: the one that ends first, shown through the day in visas_till. The nightly
+// rebuild then brings up the next.
 const lyft = (await getCollection('lyft'))
 	.filter((l) => isUpcoming(l.data.visas_till))
 	.sort((a, b) => a.data.visas_till.valueOf() - b.data.visas_till.valueOf())
+	.slice(0, 1)
 const stories = (await getCollection('berattelser')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 const contacts = stories.filter((s) => s.data.kontaktperson)
 
@@ -136,7 +141,10 @@ const quotes = [
 			<h2>Kommande evenemang</h2>
 			{
 				upcoming.length > 0 ? (
-					<EventList events={upcoming} series limit={3} />
+					<>
+						{featuredEvents.length > 0 && <EventList events={featuredEvents} />}
+						<EventList events={otherEvents} series limit={3} />
+					</>
 				) : (
 					<p>Inga planerade evenemang just nu.</p>
 				)

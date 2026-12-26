@@ -1,11 +1,11 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import { imageUrl, linkUrl } from '../lib'
+import { imageUrl, linkUrl, url } from '../lib'
 
 interface Props {
 	lyft: CollectionEntry<'lyft'>
 }
-const { title, etikett, text, knapp_text, knapp_lank, lank_text, lank, bild, bild_alt } = Astro.props.lyft.data
+const { title, etikett, text, knapp_text, knapp_lank, lank_text, lank, events_link, bild, bild_alt } = Astro.props.lyft.data
 ---
 
 <aside class={bild ? 'lyft med-bild' : 'lyft'} aria-label={title}>
@@ -14,11 +14,19 @@ const { title, etikett, text, knapp_text, knapp_lank, lank_text, lank, bild, bil
 		<div>
 			{etikett && <p class="etikett">{etikett}</p>}
 			<h2>{title}</h2>
-			<p class="text">{text}</p>
+			<p class="text">
+				{text}
+				{lank_text && lank && (
+					<>
+						{' '}
+						<a href={linkUrl(lank)}>{lank_text}</a>
+					</>
+				)}
+			</p>
 		</div>
 		<p class="actions">
 			<a class="button" href={linkUrl(knapp_lank)}>{knapp_text}</a>
-			{lank_text && lank && <a class="mer" href={linkUrl(lank)}>{lank_text} →</a>}
+			{events_link && <a class="mer" href={url('/#evenemang')}>Annat på gång ↓</a>}
 		</p>
 	</div>
 </aside>
@@ -61,6 +69,10 @@ const { title, etikett, text, knapp_text, knapp_lank, lank_text, lank, bild, bil
 		max-width: 44rem;
 		margin: 0.6rem 0 0;
 		color: #ddd;
+	}
+	.text a {
+		color: var(--brand);
+		font-weight: 700;
 	}
 	.actions {
 		display: flex;

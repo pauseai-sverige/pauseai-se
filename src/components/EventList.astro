@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import { formatDateTime, groupSeries, isUpcoming, url } from '../lib'
+import { formatEventDate, groupSeries, isUpcoming, url } from '../lib'
 
 interface Props {
 	events: CollectionEntry<'evenemang'>[]
@@ -16,16 +16,23 @@ const rows = (series ? groupSeries(events) : events.map((event) => [event])).sli
 <ul class="events">
 	{
 		rows.map(([event, ...more]) => (
-			<li>
-				<time datetime={event.data.date.toISOString()}>{formatDateTime(event.data.date)}</time>
+			<li class:list={{ featured: event.data.featured }}>
+				<time datetime={event.data.date.toISOString()}>{formatEventDate(event.data)}</time>
 				<h3><a href={url(`/evenemang/${event.id}`)}>{event.data.title}</a></h3>
 				<p class="muted">{event.data.location}</p>
 				{event.data.description && <p>{event.data.description}</p>}
-				{event.data.link && isUpcoming(event.data.date) && (
-					<p>
-						<a class="button" href={event.data.link}>
-							Anmäl dig
-						</a>
+				{(event.data.link || event.data.signups) && isUpcoming(event.data.date) && (
+					<p class="signup">
+						{event.data.link && (
+							<a class="button" href={event.data.link}>
+								Anmäl dig
+							</a>
+						)}
+						{event.data.signups?.map((s) => (
+							<a class="button" href={s.url}>
+								Anmäl dig, {s.place}
+							</a>
+						))}
 					</p>
 				)}
 				{more.length > 0 && (
@@ -35,7 +42,7 @@ const rows = (series ? groupSeries(events) : events.map((event) => [event])).sli
 							{more.map((later) => (
 								<li>
 									<a href={url(`/evenemang/${later.id}`)}>
-										<time datetime={later.data.date.toISOString()}>{formatDateTime(later.data.date)}</time>
+										<time datetime={later.data.date.toISOString()}>{formatEventDate(later.data)}</time>
 									</a>
 								</li>
 							))}
@@ -61,6 +68,13 @@ const rows = (series ? groupSeries(events) : events.map((event) => [event])).sli
 		font-weight: 700;
 		color: var(--brand-dark);
 	}
+	.events > li.featured {
+		margin: 0.5rem 0;
+		padding: 1rem 1.25rem;
+		background: var(--bg-alt);
+		border-bottom: 0;
+		border-left: 4px solid var(--brand);
+	}
 	h3 {
 		margin: 0.2rem 0;
 		font-size: 1.45rem;
@@ -77,6 +91,11 @@ const rows = (series ? groupSeries(events) : events.map((event) => [event])).sli
 	}
 	p:has(> .button) {
 		margin-top: 0.6rem;
+	}
+	.signup {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
 	}
 	.button {
 		padding: 0.4rem 0.9rem;
