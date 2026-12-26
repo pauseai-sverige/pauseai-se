@@ -316,6 +316,10 @@ content:
         label: Extra länk
         description: Valfri. Dit den extra länken leder, skriven på samma sätt som knappens länk.
         type: string
+      - name: events_link
+        label: Länk till fler evenemang
+        description: Kryssa i för att visa länken "Annat på gång", som leder ner till evenemangen på startsidan.
+        type: boolean
       - name: bild
         label: Bild
         description: Valfri. Ett foto som visas bredvid texten, till exempel från en tidigare demonstration. Använd bara bilder vi har rätt att använda, och fråga alltid personer som syns om lov. Helst under 200 kB, bredd omkring 1400 px.

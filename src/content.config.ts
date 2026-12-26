@@ -109,6 +109,8 @@ const lyft = defineCollection({
 		knapp_lank: z.string(),
 		lank_text: z.string().optional(),
 		lank: z.string().optional(),
+		// A link down to the upcoming events on the start page, below the other links.
+		events_link: z.boolean().default(false),
 		// Photo shown beside the text; bild_alt describes it for screen readers.
 		bild: z.string().optional(),
 		bild_alt: z.string().optional(),
