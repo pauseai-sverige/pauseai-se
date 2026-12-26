@@ -16,7 +16,7 @@ const rows = (series ? groupSeries(events) : events.map((event) => [event])).sli
 <ul class="events">
 	{
 		rows.map(([event, ...more]) => (
-			<li>
+			<li class:list={{ featured: event.data.featured }}>
 				<time datetime={event.data.date.toISOString()}>{formatEventDate(event.data)}</time>
 				<h3><a href={url(`/evenemang/${event.id}`)}>{event.data.title}</a></h3>
 				<p class="muted">{event.data.location}</p>
@@ -60,6 +60,13 @@ const rows = (series ? groupSeries(events) : events.map((event) => [event])).sli
 	.events > li > time {
 		font-weight: 700;
 		color: var(--brand-dark);
+	}
+	.events > li.featured {
+		margin: 0.5rem 0;
+		padding: 1rem 1.25rem;
+		background: var(--bg-alt);
+		border-bottom: 0;
+		border-left: 4px solid var(--brand);
 	}
 	h3 {
 		margin: 0.2rem 0;
