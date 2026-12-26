@@ -38,7 +38,14 @@ const whatsapp = whatsappLink({ id: event.id, ...event.data, pageUrl })
 				</div>
 			)
 		}
-		{upcoming && event.data.link && <p><a class="button" href={event.data.link}>Anmälan och mer info</a></p>}
+		{
+			upcoming && (event.data.link || event.data.signups) && (
+				<p class="share">
+					{event.data.link && <a class="button" href={event.data.link}>Anmälan och mer info</a>}
+					{event.data.signups?.map((s) => <a class="button" href={s.url}>Anmäl dig, {s.place}</a>)}
+				</p>
+			)
+		}
 		{
 			upcoming && (
 				<p class="share">

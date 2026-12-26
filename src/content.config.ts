@@ -66,6 +66,8 @@ const evenemang = defineCollection({
 		time_tbd: z.boolean().default(false),
 		location: z.string(),
 		link: z.string().optional(),
+		// Separate sign-up per place, for events in several cities. Shown as buttons beside link.
+		signups: z.array(z.object({ place: z.string(), url: z.string() })).optional(),
 		description: z.string().optional(),
 		// Demonstrations and other big events: listed first on the start page and marked out in lists.
 		featured: z.boolean().default(false),
