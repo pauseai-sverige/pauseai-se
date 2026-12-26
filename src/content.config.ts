@@ -62,9 +62,16 @@ const evenemang = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		date: eventDate,
+		// The date is set but not the time: shown without a time, and as an all-day event in calendars.
+		time_tbd: z.boolean().default(false),
 		location: z.string(),
 		link: z.string().optional(),
-		description: z.string().optional()
+		// Separate sign-up per place, for events in several cities. Shown as buttons beside link.
+		signups: z.array(z.object({ place: z.string(), url: z.string() })).optional(),
+		description: z.string().optional(),
+		// Demonstrations and other big events: listed first on the start page and marked out in lists.
+		featured: z.boolean().default(false),
+		images: z.array(z.string()).optional()
 	})
 })
 
@@ -104,6 +111,8 @@ const lyft = defineCollection({
 		knapp_lank: z.string(),
 		lank_text: z.string().optional(),
 		lank: z.string().optional(),
+		// A link down to the upcoming events on the start page, below the other links.
+		events_link: z.boolean().default(false),
 		// Photo shown beside the text; bild_alt describes it for screen readers.
 		bild: z.string().optional(),
 		bild_alt: z.string().optional(),

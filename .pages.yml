@@ -82,25 +82,54 @@ content:
         options:
           time: true
           format: yyyy-MM-dd'T'HH:mm
+      - name: time_tbd
+        label: Tiden är inte bestämd än
+        description: Kryssa i om bara dagen är klar. Sidan visar då datumet utan klockslag, och kalendern visar evenemanget som heldag. Ta bort krysset och fyll i tiden när den är bestämd.
+        type: boolean
       - name: location
         label: Plats
-        description: Till exempel "Stockholm, Sergels torg" eller "Online".
+        description: Till exempel "Stockholm, Sergels torg" eller "Online". Skriv staden om platsen inte är bestämd än.
         type: string
         required: true
       - name: link
         label: Länk till anmälan eller mer info
         description: Hela adressen, med https:// i början. Lämna tomt om det inte finns någon.
         type: string
+      - name: signups
+        label: Anmälan per stad
+        description: Valfritt. För evenemang i flera städer med egen anmälan i varje. Varje stad får en egen knapp, "Anmäl dig, Malmö".
+        type: object
+        list: true
+        fields:
+          - name: place
+            label: Stad
+            description: Till exempel "Malmö".
+            type: string
+            required: true
+          - name: url
+            label: Länk till anmälan
+            description: Hela adressen, med https:// i början.
+            type: string
+            required: true
       - name: description
         label: Kort beskrivning
         description: Visas i listan över evenemang.
         type: text
+      - name: featured
+        label: Stort evenemang
+        description: Kryssa i för demonstrationer och andra stora evenemang. De visas först under Kommande evenemang på startsidan och märks ut i listorna.
+        type: boolean
       - name: body
         label: Mer information
         description: Vad som händer, vem det passar och om man behöver anmäla sig.
         type: rich-text
         options:
           format: markdown
+      - name: images
+        label: Bilder
+        description: Valfritt. Visas under texten, till exempel bilder från dagen när evenemanget har ägt rum. Använd bara bilder vi har rätt att använda, och fråga alltid personer som syns om lov. Helst under 1 MB.
+        type: image
+        list: true
 
   - name: insatser
     label: Det vi har gjort
@@ -297,12 +326,16 @@ content:
         required: true
       - name: lank_text
         label: Text på extra länk
-        description: Valfri. En andra länk bredvid knappen, till exempel "Tid och plats". Fyll då också i fältet nedanför.
+        description: Valfri. En länk direkt efter texten, till exempel "Mer info". Fyll då också i fältet nedanför.
         type: string
       - name: lank
         label: Extra länk
         description: Valfri. Dit den extra länken leder, skriven på samma sätt som knappens länk.
         type: string
+      - name: events_link
+        label: Länk till fler evenemang
+        description: Kryssa i för att visa länken "Annat på gång", som leder ner till evenemangen på startsidan.
+        type: boolean
       - name: bild
         label: Bild
         description: Valfri. Ett foto som visas bredvid texten, till exempel från en tidigare demonstration. Använd bara bilder vi har rätt att använda, och fråga alltid personer som syns om lov. Helst under 200 kB, bredd omkring 1400 px.
@@ -313,7 +346,7 @@ content:
         type: string
       - name: visas_till
         label: Visas till och med
-        description: Sista dagen rutan syns på startsidan, till exempel dagen för demonstrationen. Natten efter försvinner den av sig själv. Posten kan ligga kvar och återanvändas med ett nytt datum.
+        description: Sista dagen rutan syns på startsidan, till exempel dagen för demonstrationen. Natten efter försvinner den av sig själv. Posten kan ligga kvar och återanvändas med ett nytt datum. Startsidan visar en ruta i taget, den med tidigast datum, så nästa ruta kan läggas in i förväg.
         type: date
         required: true
         options:

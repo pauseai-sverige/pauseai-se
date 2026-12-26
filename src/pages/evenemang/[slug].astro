@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content'
 import Base from '../../layouts/Base.astro'
-import { formatDateTime, isUpcoming, url, whatsappLink } from '../../lib'
+import { formatEventDate, imageUrl, isUpcoming, url, whatsappLink } from '../../lib'
 
 export async function getStaticPaths() {
 	const events = await getCollection('evenemang')
@@ -22,12 +22,30 @@ const whatsapp = whatsappLink({ id: event.id, ...event.data, pageUrl })
 		{!upcoming && <p class="muted"><strong>Det här evenemanget har redan ägt rum.</strong></p>}
 		<dl>
 			<dt>När</dt>
-			<dd><time datetime={event.data.date.toISOString()}>{formatDateTime(event.data.date)}</time></dd>
+			<dd><time datetime={event.data.date.toISOString()}>{formatEventDate(event.data)}</time></dd>
 			<dt>Var</dt>
 			<dd>{event.data.location}</dd>
 		</dl>
 		<Content />
-		{upcoming && event.data.link && <p><a class="button" href={event.data.link}>Anmälan och mer info</a></p>}
+		{
+			event.data.images && event.data.images.length > 0 && (
+				<div class="images">
+					{event.data.images.map((src) => (
+						<a href={imageUrl(src)}>
+							<img src={imageUrl(src)} alt="" loading="lazy" />
+						</a>
+					))}
+				</div>
+			)
+		}
+		{
+			upcoming && (event.data.link || event.data.signups) && (
+				<p class="share">
+					{event.data.link && <a class="button" href={event.data.link}>Anmälan och mer info</a>}
+					{event.data.signups?.map((s) => <a class="button" href={s.url}>Anmäl dig, {s.place}</a>)}
+				</p>
+			)
+		}
 		{
 			upcoming && (
 				<p class="share">
@@ -55,6 +73,19 @@ const whatsapp = whatsappLink({ id: event.id, ...event.data, pageUrl })
 	}
 	dd {
 		margin: 0;
+	}
+	.images {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+		gap: 0.5rem;
+		margin: 1.5rem 0;
+	}
+	.images img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: 4px;
 	}
 	.share {
 		display: flex;
