@@ -64,6 +64,7 @@ Det här sköter sig självt med GitHub Actions (`.github/workflows/`):
 | Länkkontroll | Den 1:a varje månad | Ett ärende om någon länk har slutat fungera. |
 | Veckosammanfattning | Måndagar | Ett ärende med en färdig text till WhatsApp, veckans ändringar och kommande evenemang. |
 | Kontrollera ändringen | Vid varje PR | En grön eller röd bock som visar om sajten går att bygga. |
+| Förhandsvisa ändringen | Vid varje PR från en gren i repot | En kommentar i PR:en med en länk till sajten med ändringen, `pauseai.se/pr-preview/<nummer>/`. Formulären där är på riktigt. |
 | Dependabot | En gång i månaden | En PR när Astro eller andra delar har nya versioner. |
 
 Vill du få ärendena som mejl? Klicka **Watch → Custom** uppe till höger i repot och bocka i **Issues** och **Pull requests**.

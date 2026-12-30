@@ -20,6 +20,8 @@ const {
 const fullTitle = title ? `${title} | ${siteName}` : siteName
 // Without a query string, so that shared links with ?fbclid=… count as the same page.
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href
+// A pull request's preview is served from /pr-preview/<number>/.
+const preview = url('/').startsWith('/pr-preview/')
 ---
 
 <!doctype html>
@@ -32,7 +34,8 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:locale" content="sv_SE" />
-		{canonical && <link rel="canonical" href={canonicalUrl} />}
+		{preview && <meta name="robots" content="noindex" />}
+		{canonical && !preview && <link rel="canonical" href={canonicalUrl} />}
 		<link rel="icon" type="image/png" href={url('/favicon.png')} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,7 +44,16 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href
 			href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&family=Saira+Condensed:wght@700&display=swap"
 		/>
 		<!-- Visitor count, without cookies or personal data: https://pauseai-se.goatcounter.com -->
-		<script is:inline data-goatcounter="https://pauseai-se.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+		{
+			!preview && (
+				<script
+					is:inline
+					data-goatcounter="https://pauseai-se.goatcounter.com/count"
+					async
+					src="https://gc.zgo.at/count.js"
+				/>
+			)
+		}
 	</head>
 	<body>
 		<a class="visually-hidden" href="#innehall">Hoppa till innehållet</a>

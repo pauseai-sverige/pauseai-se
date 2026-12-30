@@ -4,10 +4,11 @@ import { satteri } from '@astrojs/markdown-satteri'
 import { upplagg } from './src/upplagg.mjs'
 import { gamlaAdresser } from './src/gamla-adresser.mjs'
 
-// Sajten ligger på pauseai.se. base är kvar för att en förhandsvisning under en
-// undermapp (t.ex. '/pauseai-se') ska fungera; skripten i scripts/ läser båda härifrån.
+// Sajten ligger på pauseai.se. En PR förhandsvisas under en undermapp, '/pr-preview/<nummer>',
+// som kontrollera.yml anger i BASE_PATH. Skripten i scripts/ läser site härifrån.
 const site = 'https://pauseai.se'
-const base = ''
+// @ts-expect-error The project has no types for Node.
+const base = process.env.BASE_PATH ?? ''
 
 /** Lägger till base framför interna länkar och bilder i Markdown (t.ex. /faq). */
 const baseLinks = {

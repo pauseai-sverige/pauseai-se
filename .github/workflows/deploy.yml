@@ -3,17 +3,23 @@ name: Publicera på GitHub Pages
 # Bygger och publicerar sajten vid varje ändring på main, även ändringar
 # gjorda i Pages CMS, och dessutom varje natt så att evenemang som har
 # passerat flyttas från Kommande till Tidigare.
+#
+# Pages har plats för en sajt, så förhandsvisningarna av öppna PR:er läggs ut
+# tillsammans med den, under /pr-preview/<nummer>/. Därför körs det här också när en
+# PR har byggts. Det körs alltid från main och kopierar bara filerna som
+# PR:ens bygge lämnade; inget ur en PR körs här.
 on:
   push:
     branches: [main]
   schedule:
     - cron: '17 1 * * *' # 01:17 UTC, alltså 02:17 eller 03:17 svensk tid
+  workflow_run:
+    workflows: [Kontrollera ändringen]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -21,14 +27,53 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      previews: ${{ steps.previews.outputs.numbers }}
     steps:
       - uses: actions/checkout@v7
-      - uses: withastro/action@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # A preview that cannot be fetched is left out; it never stops the site.
+      - name: Add the previews
+        id: previews
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          numbers=""
+          while read -r number sha; do
+            run=$(gh api "repos/$GH_REPO/actions/workflows/kontrollera.yml/runs?event=pull_request&status=success&head_sha=$sha" --jq '.workflow_runs[0].id // empty' || true)
+            if [ -n "$run" ] && gh run download "$run" --name preview --dir "dist/pr-preview/$number"; then
+              numbers="$numbers $number"
+            else
+              echo "No build of #$number at $sha to preview"
+              rm -rf "dist/pr-preview/$number"
+            fi
+          done < <(gh pr list --state open --limit 100 --json number,headRefOid,isCrossRepository \
+            --jq '.[] | select(.isCrossRepository | not) | "\(.number) \(.headRefOid)"')
+          echo "numbers=$numbers" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -36,3 +81,25 @@ jobs:
       - name: Publicera
         id: deployment
         uses: actions/deploy-pages@v5
+
+  link:
+    needs: [build, deploy]
+    if: needs.build.outputs.previews != ''
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Comment with the link on each pull request that lacks it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBERS: ${{ needs.build.outputs.previews }}
+        run: |
+          for number in $NUMBERS; do
+            url="https://pauseai.se/pr-preview/$number/"
+            comments=$(gh api --paginate "repos/$GH_REPO/issues/$number/comments" --jq '.[] | select(.user.login == "github-actions[bot]") | .body')
+            case "$comments" in
+              *"$url"*) ;;
+              *) gh api "repos/$GH_REPO/issues/$number/comments" -f body="Förhandsvisning: $url" --silent ;;
+            esac
+          done
