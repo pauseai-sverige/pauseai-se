@@ -153,6 +153,8 @@ const medieframtradanden = defineCollection({
 		url: z.url().optional(),
 		people: z.string().optional(),
 		kind: z.enum(['artikel', 'intervju', 'debattartikel', 'radio', 'tv', 'podd']),
+		// Entries about the same event are shown together; the page has its heading.
+		event: z.enum(['demonstration-2026-12-05']).optional(),
 		note: z.string().optional(),
 		paywall: z.boolean().optional(),
 		// Outlets with at least one featured entry are shown on the start page.

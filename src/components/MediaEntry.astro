@@ -1,0 +1,75 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { formatDate } from '../lib'
+
+interface Props {
+	entry: CollectionEntry<'medieframtradanden'>
+	/** Heading level, one below the section the entry is in. */
+	level: 3 | 4
+}
+const { entry, level } = Astro.props
+const { data } = entry
+const Heading = `h${level}` as 'h3' | 'h4'
+
+const kinds: Record<string, string> = {
+	artikel: 'Artikel',
+	intervju: 'Intervju',
+	debattartikel: 'Debattartikel',
+	radio: 'Radio',
+	tv: 'TV',
+	podd: 'Podd'
+}
+---
+
+<li>
+	<p class="meta">
+		<strong>{data.outlet}</strong>
+		{data.note && <span>, {data.note}</span>}
+		<span> · {kinds[data.kind]}</span>
+		<span>
+			{' '}
+			· <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
+		</span>
+	</p>
+	<Heading class="title">{data.url ? <a href={data.url}>{data.title}</a> : data.title}</Heading>
+	{
+		(data.people || data.paywall) && (
+			<p class="detaljer">
+				{data.people && <span>Med {data.people}</span>}
+				{data.people && data.paywall && ' · '}
+				{data.paywall && <span>Bakom betalvägg</span>}
+			</p>
+		)
+	}
+</li>
+
+<style>
+	li {
+		padding: 1rem 0;
+		border-bottom: 1px solid var(--border);
+	}
+	li:last-child {
+		border-bottom: 0;
+	}
+	.meta {
+		margin: 0;
+		font-size: 0.9rem;
+		color: var(--text-muted);
+	}
+	.meta strong {
+		color: var(--text);
+	}
+	.title {
+		margin: 0.25rem 0;
+		font-family: var(--font-body);
+		font-size: 1.1rem;
+		text-transform: none;
+		letter-spacing: 0;
+		line-height: 1.35;
+	}
+	.detaljer {
+		margin: 0;
+		font-size: 0.9rem;
+		color: var(--text-muted);
+	}
+</style>
