@@ -206,6 +206,13 @@ content:
             - { value: radio, label: Radio }
             - { value: tv, label: TV }
             - { value: podd, label: Podd }
+      - name: event
+        label: Händelse
+        description: Valfri. Inslag om samma händelse visas tillsammans på sidan I media.
+        type: select
+        options:
+          values:
+            - { value: demonstration-2026-12-05, label: Demonstrationerna 5 december 2026 }
       - name: note
         label: Notering
         description: Valfri. Visas efter mediets namn, till exempel "SvD Tech Brief" eller "papperstidningen".

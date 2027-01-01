@@ -1,19 +1,36 @@
 ---
-import { getCollection } from 'astro:content'
+import { getCollection, type CollectionEntry } from 'astro:content'
 import Base from '../layouts/Base.astro'
-import { formatDate, url } from '../lib'
+import MediaEntry from '../components/MediaEntry.astro'
+import { url } from '../lib'
 
-const kinds: Record<string, string> = {
-	artikel: 'Artikel',
-	intervju: 'Intervju',
-	debattartikel: 'Debattartikel',
-	radio: 'Radio',
-	tv: 'TV',
-	podd: 'Podd'
+type Entry = CollectionEntry<'medieframtradanden'>
+
+// Events with so much coverage that it is shown together, at the date of the event.
+const events = {
+	'demonstration-2026-12-05': {
+		title: 'Demonstrationerna 5 december',
+		date: new Date('2026-12-05'),
+		link: '/evenemang/2026-12-05-demonstration-kontrollera-ai'
+	}
 }
 
 const entries = (await getCollection('medieframtradanden')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-const years = [...new Set(entries.map((e) => e.data.date.getUTCFullYear()))]
+
+// What the page lists, newest first: single entries, and events with their entries.
+const items = [
+	...entries.filter((e) => !e.data.event).map((entry) => ({ date: entry.data.date, entry })),
+	...Object.entries(events).map(([id, event]) => {
+		const all = entries.filter((e) => e.data.event === id)
+		// The entries picked for the start page are shown; the rest unfold.
+		const shown = all.filter((e) => e.data.featured)
+		return { date: event.date, event, all, shown, rest: all.filter((e) => !shown.includes(e)) }
+	})
+].sort((a, b) => b.date.valueOf() - a.date.valueOf()) as (
+	| { date: Date; entry: Entry; event?: undefined }
+	| { date: Date; event: (typeof events)[keyof typeof events]; all: Entry[]; shown: Entry[]; rest: Entry[] }
+)[]
+const years = [...new Set(items.map((i) => i.date.getUTCFullYear()))]
 ---
 
 <Base title="I media" description="Artiklar, radio, tv och poddar där PauseAI Sverige har medverkat.">
@@ -28,29 +45,35 @@ const years = [...new Set(entries.map((e) => e.data.date.getUTCFullYear()))]
 				<section>
 					<h2>{year}</h2>
 					<ul class="inslag">
-						{entries
-							.filter((e) => e.data.date.getUTCFullYear() === year)
-							.map(({ data }) => (
-								<li>
-									<p class="meta">
-										<strong>{data.outlet}</strong>
-										{data.note && <span>, {data.note}</span>}
-										<span> · {kinds[data.kind]}</span>
-										<span>
-											{' '}
-											· <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
-										</span>
-									</p>
-									<h3>{data.url ? <a href={data.url}>{data.title}</a> : data.title}</h3>
-									{(data.people || data.paywall) && (
-										<p class="detaljer">
-											{data.people && <span>Med {data.people}</span>}
-											{data.people && data.paywall && ' · '}
-											{data.paywall && <span>Bakom betalvägg</span>}
+						{items
+							.filter((i) => i.date.getUTCFullYear() === year)
+							.map((i) =>
+								i.event ? (
+									<li class="handelse">
+										<h3>{i.event.title}</h3>
+										<p>
+											{i.all.length} inslag före, från och efter <a href={url(i.event.link)}>demonstrationerna</a>.
 										</p>
-									)}
-								</li>
-							))}
+										<ul class="inslag">
+											{i.shown.map((entry) => (
+												<MediaEntry entry={entry} level={4} />
+											))}
+										</ul>
+										{i.rest.length > 0 && (
+											<details>
+												<summary>Visa {i.rest.length} inslag till</summary>
+												<ul class="inslag">
+													{i.rest.map((entry) => (
+														<MediaEntry entry={entry} level={4} />
+													))}
+												</ul>
+											</details>
+										)}
+									</li>
+								) : (
+									<MediaEntry entry={i.entry} level={3} />
+								)
+							)}
 					</ul>
 				</section>
 			))
@@ -74,33 +97,32 @@ const years = [...new Set(entries.map((e) => e.data.date.getUTCFullYear()))]
 		margin: 0;
 		padding: 0;
 	}
-	.inslag li {
-		padding: 1rem 0;
-		border-bottom: 1px solid var(--border);
+	.handelse {
+		margin: 1rem 0;
+		padding: 1rem 1.25rem;
+		border-left: 4px solid var(--brand);
+		background: var(--bg-alt);
 	}
-	.inslag li:last-child {
-		border-bottom: 0;
-	}
-	.meta {
+	.handelse h3 {
 		margin: 0;
-		font-size: 0.9rem;
+	}
+	.handelse > p {
+		margin: 0.25rem 0 0;
 		color: var(--text-muted);
 	}
-	.meta strong {
-		color: var(--text);
+	.handelse details {
+		border-top: 1px solid var(--border);
 	}
-	h3 {
-		margin: 0.25rem 0;
-		font-family: var(--font-body);
-		font-size: 1.1rem;
-		text-transform: none;
-		letter-spacing: 0;
-		line-height: 1.35;
+	.handelse summary {
+		padding: 0.75rem 0 0.25rem;
+		font-weight: 700;
+		color: var(--brand-dark);
 	}
-	.detaljer {
-		margin: 0;
-		font-size: 0.9rem;
-		color: var(--text-muted);
+	.handelse summary::after {
+		content: ' ▾';
+	}
+	.handelse details[open] > summary::after {
+		content: ' ▴';
 	}
 	.press {
 		margin-top: 3rem;

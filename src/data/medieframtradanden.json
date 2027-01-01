@@ -1,11 +1,122 @@
 [
   {
+    "date": "2026-12-22",
+    "outlet": "SVT",
+    "title": "Paula, 19, vill pausa avancerad AI-utveckling: ”Fara för alla”",
+    "url": "https://www.svt.se/nyheter/lokalt/ost/paula-19-vill-pausa-avancerad-ai-utveckling-fara-for-alla",
+    "people": "Paula Lagos",
+    "kind": "intervju",
+    "note": "SVT Nyheter Öst",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-20",
+    "outlet": "Studio 3",
+    "title": "Pro AI vs anti AI",
+    "url": "https://www.youtube.com/watch?v=3JSVj-PZSxo",
+    "people": "Simon Holm, Paula Lagos",
+    "kind": "tv",
+    "note": "debatt på Youtube",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-16",
+    "outlet": "Dagens Nyheter",
+    "title": "Svar: Med oåterkalleliga konsekvenser av AI krävs försiktighet",
+    "url": "https://www.dn.se/insandare/svar-med-oaterkalleliga-konsekvenser-av-ai-kravs-forsiktighet/",
+    "people": "Simon Holm, Paula Lagos, Viktor Wallström",
+    "kind": "debattartikel",
+    "event": "demonstration-2026-12-05",
+    "paywall": false,
+    "featured": true,
+    "logo": "/bilder/dn-se-logo.png"
+  },
+  {
+    "date": "2026-12-16",
+    "outlet": "Proletären",
+    "title": "Tusen tog ton mot techjättarna",
+    "url": "https://proletaren.se/artikel/tusen-tog-ton-mot-techjattarna/",
+    "people": "Simon Holm",
+    "kind": "artikel",
+    "event": "demonstration-2026-12-05",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-14",
+    "outlet": "Aftonbladet",
+    "title": "Ryktet om vår utrotning tycks alltmer trovärdigt",
+    "url": "https://www.aftonbladet.se/kultur/a/aGPAwO/ai-och-mansklighetens-undergang-ruben-lind",
+    "kind": "artikel",
+    "event": "demonstration-2026-12-05",
+    "note": "Kultur",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-14",
+    "outlet": "Hallandsposten",
+    "title": "Inför en paus av de mest avancerade AI-modellerna",
+    "url": "https://www.hallandsposten.se/asikter/debatt/infor-ett-paus-av-de-mest-avancerade-ai-modellerna.44883242-b3e4-52ca-b942-5f9db967bdb1",
+    "people": "Markus Bengtsson",
+    "kind": "debattartikel",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-07",
+    "outlet": "Sveriges Radio",
+    "title": "Krav på pausad AI-utveckling",
+    "url": "https://www.sverigesradio.se/artikel/experter-oense-om-ai-risker",
+    "people": "Jonas von Essen",
+    "kind": "radio",
+    "event": "demonstration-2026-12-05",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-07",
+    "outlet": "Sveriges Radio",
+    "title": "Jonas von Essens mardröm: AI-utvecklingen går för snabbt",
+    "url": "https://www.sverigesradio.se/artikel/jonas-von-essens-mardrom-ai-utvecklingen-gar-for-snabbt",
+    "people": "Jonas von Essen",
+    "kind": "radio",
+    "event": "demonstration-2026-12-05",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-07",
+    "outlet": "Biblioteksbladet",
+    "title": "Kulturministern talar om folkbildning – men det är inte hans fråga",
+    "url": "https://www.biblioteksbladet.se/ideer/kommentar/kulturministern-talar-om-folkbildning-men-det-ar-inte-hans-fraga/",
+    "kind": "artikel",
+    "event": "demonstration-2026-12-05",
+    "note": "Kommentar",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-06",
+    "outlet": "Tidningen Syre",
+    "title": "Hundratals demonstrerade för en AI-paus",
+    "url": "https://tidningensyre.se/2026/06-december-2026/hundratals-demonstrerade-for-en-ai-paus/",
+    "people": "Göran Hådén, Jonas von Essen",
+    "kind": "artikel",
+    "event": "demonstration-2026-12-05",
+    "paywall": false,
+    "featured": false
+  },
+  {
     "date": "2026-12-05",
     "outlet": "SVT",
     "title": "Demonstration i Stockholm kräver paus i AI-utvecklingen",
     "url": "https://www.svt.se/nyheter/video/2685c977a2e5febb-demonstration-i-stockholm-kraver-paus-i-ai-utvecklingen/_TV_inrikes",
     "people": "Jonas von Essen",
     "kind": "tv",
+    "event": "demonstration-2026-12-05",
     "paywall": false,
     "featured": true,
     "logo": "/bilder/medier/svt.svg"
@@ -17,6 +128,7 @@
     "url": "https://www.svd.se/a/ezK0G4/ai-risker-att-jamfora-med-karnvapen",
     "people": "Jonas von Essen",
     "kind": "artikel",
+    "event": "demonstration-2026-12-05",
     "paywall": true,
     "featured": true,
     "logo": "/bilder/medier/svenska-dagbladet.svg"
@@ -27,6 +139,7 @@
     "title": "Hundratals i protest mot snabba AI-utvecklingen",
     "url": "https://www.tv4play.se/klipp/77c370e3c8d981405d07/video-hundratals-i-protest-mot-snabba-ai-utvecklingen",
     "kind": "tv",
+    "event": "demonstration-2026-12-05",
     "paywall": false,
     "featured": false
   },
@@ -37,6 +150,7 @@
     "url": "https://www.tv4.se/artikel/6zXnbEaNnC4OKmpTZG0gTE/kraever-paus-i-ai-utvecklingen-kaenns-vaeldigt-akut",
     "people": "Jonas von Essen",
     "kind": "tv",
+    "event": "demonstration-2026-12-05",
     "paywall": false,
     "featured": true,
     "logo": "/bilder/medier/tv4.png"
@@ -47,6 +161,7 @@
     "title": "Hundratals demonstrerade mot AI-utvecklingen – kräver paus",
     "url": "https://www.sverigesradio.se/artikel/hundratals-demonstrerade-mot-ai-utvecklingen-kraver-paus",
     "kind": "radio",
+    "event": "demonstration-2026-12-05",
     "paywall": false,
     "featured": false
   },
@@ -57,7 +172,98 @@
     "url": "https://bulletin.nu/demonstration-i-stockholm-kraver-paus-i-ai-utvecklingen",
     "people": "Paula Lagos",
     "kind": "artikel",
+    "event": "demonstration-2026-12-05",
     "paywall": true,
+    "featured": false
+  },
+  {
+    "date": "2026-12-05",
+    "outlet": "Aftonbladet",
+    "title": "Hundratals samlade för AI-demonstration",
+    "url": "https://www.aftonbladet.se/nyheter/a/VxqL5p/manga-samlade-for-ai-demonstration",
+    "people": "Jonas von Essen",
+    "kind": "artikel",
+    "event": "demonstration-2026-12-05",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-05",
+    "outlet": "Expressen",
+    "title": "Demonstrerar mot AI: ”Är orolig”",
+    "url": "https://www.expressen.se/nyheter/sverige/demonstrerar-mot-ai-ar-orolig/",
+    "people": "Jonas von Essen, Paula Lagos",
+    "kind": "artikel",
+    "event": "demonstration-2026-12-05",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-05",
+    "outlet": "SVT",
+    "title": "Demonstration i Stockholm mot AI-utvecklingen",
+    "url": "https://www.svt.se/nyheter/lokalt/stockholm/demonstration-i-stockholm-mot-ai-utvecklingen",
+    "people": "Jonas von Essen",
+    "kind": "artikel",
+    "event": "demonstration-2026-12-05",
+    "note": "SVT Nyheter Stockholm",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-05",
+    "outlet": "Omni",
+    "title": "Hundratals demonstrerar – vill dra i AI-nödbromsen",
+    "url": "https://omni.se/hundratals-demonstrerar-vill-dra-i-ai-nodbromsen/a/3B97Xv",
+    "people": "Jonas von Essen",
+    "kind": "artikel",
+    "event": "demonstration-2026-12-05",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-05",
+    "outlet": "TV4",
+    "title": "Demonstration mot AI – vill pausa utvecklingen",
+    "url": "https://www.tv4play.se/klipp/a38c75a84317d97e192e/video-demonstration-mot-ai-vill-pausa-utvecklingen",
+    "people": "Jonas von Essen",
+    "kind": "tv",
+    "event": "demonstration-2026-12-05",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-05",
+    "outlet": "TV4",
+    "title": "Stora demonstrationer väntas mot AI-utvecklingen",
+    "url": "https://www.tv4play.se/klipp/ffa0f9ac2b779b070efd/video-stora-demonstrationer-vantas-mot-ai-utvecklingen",
+    "people": "Jonas von Essen",
+    "kind": "tv",
+    "event": "demonstration-2026-12-05",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-05",
+    "outlet": "Sveriges Radio",
+    "title": "Paula oroas över AI-tekniken: ”Mänskligheten kan utrotas”",
+    "url": "https://www.sverigesradio.se/artikel/paula-oroas-over-ai-tekniken-manskligheten-kan-utrotas",
+    "people": "Paula Lagos",
+    "kind": "radio",
+    "event": "demonstration-2026-12-05",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-05",
+    "outlet": "Sveriges Radio",
+    "title": "Nya idrottsministern, toppmöte i Qatar och demonstration mot AI",
+    "url": "https://www.sverigesradio.se/avsnitt/nya-idrottsministern-toppmote-i-qatar-och-demonstration-mot-ai",
+    "people": "Paula Lagos",
+    "kind": "radio",
+    "event": "demonstration-2026-12-05",
+    "note": "P1 Morgon",
+    "paywall": false,
     "featured": false
   },
   {
@@ -67,6 +273,7 @@
     "url": "https://www.sverigesradio.se/artikel/paula-19-lamnar-klimatengagemanget-for-att-pausa-avancerad-ai",
     "people": "Paula Lagos",
     "kind": "radio",
+    "event": "demonstration-2026-12-05",
     "paywall": false,
     "featured": true,
     "logo": "/bilder/medier/sveriges-radio.svg"
@@ -78,6 +285,7 @@
     "url": "https://www.sverigesradio.se/artikel/protest-i-stockholm-vill-bromsa-ai",
     "people": "Paula Lagos",
     "kind": "radio",
+    "event": "demonstration-2026-12-05",
     "paywall": false,
     "featured": false
   },
@@ -88,6 +296,51 @@
     "url": "https://dagensopinion.se/veckans-brief/artikel/ai-motstandet-mobiliserar-sig/",
     "people": "Nils Blombäck",
     "kind": "intervju",
+    "event": "demonstration-2026-12-05",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-04",
+    "outlet": "Svenska Dagbladet",
+    "title": "Paula vill pausa AI: ”Vilka ska vi då lita på?”",
+    "url": "https://www.svd.se/a/7PKdkK/demonstration-mot-ai-i-stockholm-och-malmo-paula-vill-pausa-utvecklingen",
+    "people": "Paula Lagos",
+    "kind": "intervju",
+    "event": "demonstration-2026-12-05",
+    "paywall": true,
+    "featured": false
+  },
+  {
+    "date": "2026-12-04",
+    "outlet": "Aftonbladet",
+    "title": "Paula, 19, engagerar sig mot AI: ”Har spelat ut alla våra kort”",
+    "url": "https://www.aftonbladet.se/nyheter/a/yzROLa/paula-19-engagerar-sig-mot-ai-har-spelat-ut-alla-vara-kort",
+    "people": "Paula Lagos",
+    "kind": "intervju",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-04",
+    "outlet": "Sydsvenskan",
+    "title": "Lundastudenten Markus satsar allt för att hejda AI",
+    "url": "https://www.sydsvenskan.se/lund/lundastudenten-markus-28-satsar-allt-for-att-hejda-ai/",
+    "people": "Markus Bengtsson",
+    "kind": "intervju",
+    "event": "demonstration-2026-12-05",
+    "paywall": true,
+    "featured": false
+  },
+  {
+    "date": "2026-12-04",
+    "outlet": "Tidningen Syre",
+    "title": "Bred samlingsregering mot AI-hoten",
+    "url": "https://tidningensyre.se/2026/04-december-2026/bred-samlingsregering-mot-ai-hoten/",
+    "people": "Göran Hådén",
+    "kind": "artikel",
+    "event": "demonstration-2026-12-05",
+    "note": "ledare",
     "paywall": false,
     "featured": false
   },
@@ -98,6 +351,7 @@
     "url": "https://www.hallandsposten.se/nyheter/halmstad/markus-bengtsson-ar-med-och-ordnar-pausa-ai-demonstrationer.c5b22d96-9684-54c7-bf7c-dcd9fb70a96e",
     "people": "Markus Bengtsson",
     "kind": "intervju",
+    "event": "demonstration-2026-12-05",
     "paywall": true,
     "featured": false
   },
@@ -108,6 +362,17 @@
     "url": "https://www.arbetsvarlden.se/paula-19-ordnar-demonstration-mot-ai-totalforandring/",
     "people": "Paula Lagos",
     "kind": "intervju",
+    "event": "demonstration-2026-12-05",
+    "paywall": false,
+    "featured": false
+  },
+  {
+    "date": "2026-12-02",
+    "outlet": "Sveriges Radio",
+    "title": "Stor demonstration mot AI-utvecklingen planeras i Stockholm",
+    "url": "https://www.sverigesradio.se/artikel/stor-demonstration-mot-ai-utvecklingen-planeras-i-stockholm",
+    "kind": "radio",
+    "event": "demonstration-2026-12-05",
     "paywall": false,
     "featured": false
   },
@@ -125,10 +390,11 @@
     "date": "2026-06-15",
     "outlet": "Svenska Dagbladet",
     "title": "AI-utvecklingen väcker ilska i USA – vad kan tända gnistan i Sverige?",
+    "url": "https://www.svd.se/a/K8PzVG/ai-utvecklingen-vacker-ilska-och-vald-i-usa-det-har-blir-gnistan-i-sverige",
     "people": "Carl Larsson",
     "kind": "artikel",
     "note": "SvD Näringsliv, papperstidningen",
-    "paywall": false,
+    "paywall": true,
     "featured": false
   },
   {
@@ -171,16 +437,5 @@
     "kind": "intervju",
     "paywall": true,
     "featured": true
-  },
-  {
-    "date": "2026-12-16",
-    "outlet": "Dagens Nyheter",
-    "title": "Svar: Med oåterkalleliga konsekvenser av AI krävs försiktighet",
-    "url": "https://www.dn.se/insandare/svar-med-oaterkalleliga-konsekvenser-av-ai-kravs-forsiktighet/",
-    "people": "Simon Holm, Paula Lagos, Viktor Wallström",
-    "kind": "debattartikel",
-    "paywall": false,
-    "featured": true,
-    "logo": "/bilder/dn-se-logo.png"
   }
 ]
