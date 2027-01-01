@@ -8,7 +8,7 @@ Det här är för dig som ska ändra kod, design eller automatik. Vill du lägga
 - **Kod** (allt utanför `src/content/`) ändras via en PR:
   1. Skapa en gren från `main`.
   2. Kör `npm run check` och `npm run build` lokalt.
-  3. Öppna en PR. Arbetsflödet *Kontrollera ändringen* bygger sajten och ger en grön eller röd bock.
+  3. Öppna en PR. Arbetsflödet *Kontrollera ändringen* bygger sajten och ger en grön eller röd bock. Strax därefter kommer en kommentar med en länk till en förhandsvisning.
   4. Någon i webbgruppen läser och slår ihop. Slå aldrig ihop en röd PR.
 - **Dependabot** öppnar en PR i månaden med nya versioner. Slå bara ihop den när kontrollen är grön. En ny huvudversion kan förstöra bygget, som när TypeScript 7 inte fungerade med `@astrojs/check` (se #10).
 - **Commit-meddelanden och PR-beskrivningar** skrivs på svenska och säger *varför*, inte bara vad. De är repots logg över beslut.
@@ -72,6 +72,7 @@ Det här måste vara inställt på GitHub:
 
 - **Settings → Pages → Source: GitHub Actions.**
 - **Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests"**, annars kan formuläret för evenemang inte skapa PR:er.
+- **Settings → Environments → github-pages** ska bara tillåta `main`. Förhandsvisningarna läggs ut av `deploy.yml` från `main`, som kopierar in de färdiga byggena från öppna PR:er utan att köra något ur dem. En PR från en fork får ingen förhandsvisning.
 - Schemalagda arbetsflöden stängs av när repot har varit helt inaktivt i 60 dagar. Slå på dem igen under Actions.
 
 Kör ett arbetsflöde för hand: **Actions → välj arbetsflödet i vänsterkolumnen → Run workflow**.

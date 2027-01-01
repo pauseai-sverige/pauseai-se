@@ -1,0 +1,58 @@
+---
+// Shown only in a pull request's preview. Styles and script are inline so that
+// nothing of this ends up on the published site.
+import { url } from '../lib'
+
+const number = url('/').split('/')[2]
+---
+
+<aside id="preview-notice" aria-label="Förhandsvisning">
+	<span>
+		Det här är en förhandsvisning av <a href={`https://github.com/pauseai-sverige/pauseai-se/pull/${number}`}>ett ändringsförslag</a>,
+		inte den riktiga sajten. Men formulären är på riktigt: det du skickar in här skickas på riktigt.
+	</span>
+	<button type="button">Stäng</button>
+</aside>
+<style is:inline>
+	#preview-notice {
+		position: fixed;
+		inset: auto 1rem 1rem;
+		z-index: 1000;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		max-width: 40rem;
+		margin: 0 auto;
+		padding: 0.75rem 1rem;
+		border: 3px solid #111;
+		background: #fff;
+		color: #111;
+		font-size: 1rem;
+		line-height: 1.4;
+	}
+	#preview-notice[hidden] {
+		display: none;
+	}
+	#preview-notice a {
+		color: inherit;
+	}
+	#preview-notice button {
+		padding: 0.4rem 0.8rem;
+		border: 0;
+		background: #111;
+		color: #fff;
+		font: inherit;
+		cursor: pointer;
+	}
+</style>
+<script is:inline>
+	{
+		const notice = document.getElementById('preview-notice')
+		notice.hidden = sessionStorage.getItem('preview-notice') === 'closed'
+		notice.querySelector('button').addEventListener('click', () => {
+			notice.hidden = true
+			sessionStorage.setItem('preview-notice', 'closed')
+		})
+	}
+</script>

@@ -1,6 +1,7 @@
 name: Kontrollera ändringen
 
-# Kontrollerar att sajten går att bygga innan en PR slås ihop.
+# Kontrollerar att sajten går att bygga innan en PR slås ihop. Bygget sparas,
+# och deploy.yml lägger ut det som förhandsvisning.
 on:
   pull_request:
 
@@ -21,3 +22,10 @@ jobs:
         run: npm run check
       - name: Bygg sajten
         run: npm run build
+        env:
+          BASE_PATH: /pr-preview/${{ github.event.pull_request.number }}
+      - name: Spara bygget till förhandsvisningen
+        uses: actions/upload-artifact@v7
+        with:
+          name: preview
+          path: dist
