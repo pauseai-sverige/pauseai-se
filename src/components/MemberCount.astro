@@ -1,0 +1,165 @@
+---
+import { formatDate, formatMonth } from '../lib'
+import { fetchMemberStats } from '../members'
+
+const WIDTH = 320
+const HEIGHT = 96
+const PADDING = 6
+
+const numberFormat = new Intl.NumberFormat('sv-SE')
+const stats = await fetchMemberStats()
+const history = stats?.history ?? []
+const first = history[0]
+const last = history.at(-1)
+
+const start = first?.date.valueOf() ?? 0
+const duration = (last?.date.valueOf() ?? 0) - start
+const max = Math.max(1, ...history.map((h) => h.members))
+const points = history.map((h) => ({
+	x: PADDING + ((h.date.valueOf() - start) / (duration || 1)) * (WIDTH - 2 * PADDING),
+	y: HEIGHT - PADDING - (h.members / max) * (HEIGHT - 2 * PADDING)
+}))
+const line = points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')
+const end = points.at(-1)
+// Month totals are labelled by month, the running total by the day it was counted.
+const labelled = history.map((h, i) => ({
+	...points[i],
+	text: `${i === history.length - 1 ? formatDate(h.date) : formatMonth(h.date)}: ${numberFormat.format(h.members)} medlemmar`
+}))
+---
+
+{
+	stats && (
+		<div class="members">
+			<p class="count">
+				Vi är nu <strong>{numberFormat.format(stats.members)}</strong> medlemmar i Sverige
+			</p>
+			{first && last && end && duration > 0 && (
+				<figure>
+					<div class="plot" data-points={JSON.stringify(labelled)}>
+						<svg
+							viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+							role="img"
+							aria-label={`Antalet medlemmar har gått från ${numberFormat.format(first.members)} i ${formatMonth(first.date)} till ${numberFormat.format(last.members)} den ${formatDate(last.date)}.`}
+						>
+							<line class="baseline" x1="0" x2={WIDTH} y1={HEIGHT - PADDING} y2={HEIGHT - PADDING} />
+							<polyline points={line} />
+							<circle cx={end.x} cy={end.y} r="4.5" />
+						</svg>
+						<span class="tooltip" aria-hidden="true" hidden />
+					</div>
+					<figcaption aria-hidden="true">
+						<span>{formatMonth(first.date)}</span>
+						<span>{formatDate(last.date)}</span>
+					</figcaption>
+				</figure>
+			)}
+		</div>
+	)
+}
+
+<script>
+	interface Point {
+		x: number
+		y: number
+		text: string
+	}
+
+	for (const plot of document.querySelectorAll<HTMLElement>('.members .plot')) {
+		const svg = plot.querySelector('svg')
+		const marker = plot.querySelector('circle')
+		const tooltip = plot.querySelector<HTMLElement>('.tooltip')
+		const points: Point[] = JSON.parse(plot.dataset.points ?? '[]')
+		const last = points.at(-1)
+		if (!svg || !marker || !tooltip || !last) continue
+		const { width, height } = svg.viewBox.baseVal
+
+		const moveMarker = (point: Point) => {
+			marker.setAttribute('cx', String(point.x))
+			marker.setAttribute('cy', String(point.y))
+		}
+		const show = (event: PointerEvent) => {
+			const box = svg.getBoundingClientRect()
+			const x = ((event.clientX - box.left) / box.width) * width
+			const point = points.reduce((a, b) => (Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a))
+			moveMarker(point)
+			const left = (point.x / width) * 100
+			tooltip.textContent = point.text
+			tooltip.style.left = `${left}%`
+			// Shifting by the same share keeps the tooltip inside the plot at both ends.
+			tooltip.style.transform = `translateX(-${left}%)`
+			tooltip.style.bottom = `calc(${(1 - point.y / height) * 100}% + 0.6rem)`
+			tooltip.hidden = false
+		}
+		const hide = () => {
+			moveMarker(last)
+			tooltip.hidden = true
+		}
+		plot.addEventListener('pointerdown', show)
+		plot.addEventListener('pointermove', show)
+		plot.addEventListener('pointerleave', hide)
+		plot.addEventListener('pointercancel', hide)
+	}
+</script>
+
+<style>
+	.members {
+		max-width: 26rem;
+		margin: 1.5rem 0;
+		padding: 1rem 1.25rem;
+		border-radius: 0.5rem;
+		background: hsl(32, 100%, 94%);
+	}
+	.count {
+		margin: 0 0 0.5rem;
+	}
+	.count strong {
+		margin: 0 0.1em;
+		font-family: var(--font-heading);
+		font-size: 2.5rem;
+		line-height: 1;
+	}
+	figure {
+		margin: 0;
+	}
+	.plot {
+		position: relative;
+		touch-action: pan-y;
+	}
+	.tooltip {
+		position: absolute;
+		padding: 0.2rem 0.6rem;
+		border-radius: 0.25rem;
+		background: #111;
+		color: #fff;
+		font-size: 0.85rem;
+		white-space: nowrap;
+		pointer-events: none;
+	}
+	svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	polyline {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 3;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.baseline {
+		stroke: currentColor;
+		stroke-opacity: 0.35;
+	}
+	circle {
+		fill: currentColor;
+	}
+	figcaption {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: 0.25rem;
+		font-size: 0.85rem;
+	}
+</style>
