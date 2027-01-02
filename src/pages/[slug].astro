@@ -17,7 +17,7 @@ const knappHref = knapp_lank?.startsWith('/') ? url(knapp_lank) : knapp_lank
 ---
 
 <Base title={sida.data.title} description={sida.data.description}>
-	<article class:list={[sida.data.sidokolumn ? 'container-wide' : 'container', 'prose']}>
+	<article class:list={[sida.data.sidokolumn ? 'container-wide' : 'container', 'prose', `sida-${sida.id}`]}>
 		<h1>{sida.data.title}</h1>
 		{knapp_text && knappHref && <p><a class="button" href={knappHref}>{knapp_text}</a></p>}
 		<Content />
