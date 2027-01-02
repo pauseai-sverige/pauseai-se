@@ -274,6 +274,53 @@ details > summary::-webkit-details-marker {
 	cursor: pointer;
 }
 
+/* FAQ: each category's questions in one bordered box, and no "Visa allt" button. */
+
+.sida-faq .visa-allt {
+	display: none;
+}
+
+.sida-faq .fallbar {
+	padding: 0 1rem;
+	border: 1px solid var(--border);
+}
+
+.sida-faq .fallbar + .fallbar {
+	border-top: 0;
+}
+
+/* First and last question in a group. */
+.sida-faq .fallbar:not(.fallbar + .fallbar) {
+	margin-top: 1rem;
+	border-radius: 4px 4px 0 0;
+}
+
+.sida-faq .fallbar:not(:has(+ .fallbar)) {
+	border-radius: 0 0 4px 4px;
+}
+
+.sida-faq .fallbar:not(.fallbar + .fallbar):not(:has(+ .fallbar)) {
+	border-radius: 4px;
+}
+
+.sida-faq .fallbar > summary {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	margin: 0;
+	padding: 0.9rem 0;
+}
+
+.sida-faq .fallbar > summary::after {
+	flex-shrink: 0;
+	margin-left: 0;
+}
+
+.sida-faq .fallbar > div > :first-child {
+	margin-top: 0;
+}
+
 @media print {
 	.visa-allt,
 	.fallbar > summary::after,
